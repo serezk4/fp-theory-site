@@ -120,73 +120,318 @@ h1{font-size:28px}h2{font-size:20px}.prompt{font-size:15px}
 .pager .bottom{order:3;width:100%;justify-content:center;margin-top:10px}.meta{font-size:13px}
 .recall,.jump{font-size:12px;padding:7px 10px}.jump{max-width:49%;margin-right:4px}
 }
+:root{--side:clamp(290px,23vw,358px)}
+.nav-link div{min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.nav-link{padding-block:11px}
+.mode,.sheet-link,.sheet-head,.sheet-actions,.sheet-filter{display:flex;align-items:center;gap:8px}
+.mode,.sheet-link{font-weight:500;font-size:14px;white-space:nowrap;line-height:1.5}
+.sheet-link{text-decoration:none;border:1px solid #494949;border-radius:22px;padding:7px 13px}
+.sheet-link:hover,.sheet-link[aria-current]{background:#363636}
+.switch{display:inline-flex;align-items:center;background:#535353;width:34px;height:20px;border-radius:20px;padding:3px;flex-shrink:0}
+.switch:before{content:'';border-radius:50%;background:#fff;width:14px;height:14px}
+.mode[aria-checked=true] .switch{background:#eee}
+.mode[aria-checked=true] .switch:before{background:#171717;transform:translateX(14px)}
+.brief,.short .reading> :is(.speech,.oral,.extended,.lecture,.sources,.quiz),.short :is(.recall,.jump,.toc,.quiz),.overview :is(.pager,.mode,.done,.stats){display:none}
+.short .brief{display:block}
+.short .related{margin:0;padding:0;border:0}
+.short .ticket{padding-top:27px}
+.short .prompt{font-size:14px}
+.short h1{font-size:28px;margin:9px 0}
+.essence{font-size:19px;line-height:1.5;font-weight:510;letter-spacing:-.24px;border-left:3px solid #aaa;padding-left:17px;margin:22px 0}
+.brief h2{font-size:17px;margin:24px 0 11px}
+.brief :is(ul,ol){padding:0;list-style:none;margin:0;font-size:15px;line-height:1.5}
+.brief li{display:flex;gap:12px;align-items:baseline;margin:8px 0}
+.brief ol{counter-reset:item}
+.brief ol li:before{counter-increment:item;content:counter(item);color:#ddd;background:#333;border-radius:50%;text-align:center;flex:none;width:23px;line-height:23px;font-size:13px;font-variant-numeric:tabular-nums}
+.brief a{white-space:nowrap;font-size:14px;font-weight:550}
+.brief ul span,.no-lab{color:#c3c3c3}
+.short .pager{margin-top:24px}
+.short .wrap{max-width:1020px}
+.short .ticket{min-height:0}
+.overview .sheet-link{margin-left:auto}
+#sheet{max-width:820px;margin:auto;padding:28px 0}
+.sheet-head{justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sheet-head h1{margin:0}
+.sheet-actions{gap:16px;color:#ccc;font-size:14px}
+.sheet-filter{background:#303030;border-radius:12px;padding:10px 15px;margin-top:18px}
+.sheet-filter span{white-space:nowrap;font-size:13px;color:#ccc}
+.sheet-filter:focus-within{box-shadow:0 0 0 1px #999}
+.chapter{font-size:16px;margin:34px 0 4px;color:#adadad;font-weight:500}
+.entry{padding:18px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.entry h3{margin:0 0 8px;font-size:18px}
+.entry a{text-decoration:none;display:inline-flex;align-items:baseline;gap:12px}
+.entry a:hover{text-decoration:underline}
+.entry h3 span{color:#aaa;font:500 14px system-ui;font-variant-numeric:tabular-nums}
+.entry p{margin:0 0 6px}
+.cues{color:#b4b4b4;font-size:14px}
+@media(max-width:1210px){.brand .name{display:none}.stats progress{display:none}}
+@media(max-width:1120px){.short .related{margin-top:22px}.short .wrap{max-width:760px}}
+@media(max-width:860px){.sheet-link{padding:7px 10px}.sidebar{width:min(90vw,370px)}}
+@media(max-width:695px){
+header{gap:12px;padding-inline:14px}
+.brand,.stats,.done svg{display:none}
+.mode{font-size:13px;gap:6px}
+.sheet-link{border:none;padding:6px;margin-left:auto}
+.sheet-link span{display:none}.overview .sheet-link span{display:inline}
+.sheet-link svg{width:21px;height:21px}
+.short .ticket{padding-top:20px}
+.short h1{font-size:25px}.essence{font-size:17px;padding-left:12px;margin:18px 0}
+.short .brief h2{margin-top:20px}
+.brief li{gap:9px}
+}
+@media(max-width:370px){header{gap:6px;padding-inline:10px}.done{padding:6px 9px;font-size:12px}}
+@media print{
+.overview{background:white;color:black;font:10pt/1.35 Arial}
+.overview :is(header,.sidebar,.sheet-filter,.sheet-actions,.shade){display:none}
+.overview main,.overview #sheet{max-width:none;margin:0;padding:0}
+.overview :is(h1,h2,h3,.entry h3 span,.cues){color:black}
+.overview .entry{padding:7px 0;border-color:#ccc}
+.overview .entry h3,.overview .chapter{font-size:11pt;margin:5px 0;break-after:avoid}
+.overview .cues{font-size:9pt}
+}
 </style></head>
 <body>
 <svg style="position:absolute;width:0;height:0"><symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol><symbol id="eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol></svg>
 <header><button class="open" id="open-side" aria-label="Оглавление" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button><a href="#q1" class="brand"><span class="mark">λ</span><span class="name">Функциональное программирование</span></a>
+<a href="#cheat" class="sheet-link" aria-label="Шпаргалка" title="Шпаргалка"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Шпаргалка</span></a>
+<button type="button" class="mode" role="switch" aria-checked="false"><span class="switch" aria-hidden="true"></span>Сверхкратко</button>
 <div class="stats"><span>Изучено</span><b id="score"></b><progress max="56" value="0" aria-label="Изучено"></progress></div>
 <button class="done"><svg><use href="#check"/></svg><span>Отметить</span></button></header>
 <aside class="sidebar" id="sidebar"><div class="side-head"><button id="close-side">Закрыть ×</button>
 <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="Поиск по вопросам" aria-label="Поиск по вопросам"><kbd>⌘ K</kbd></label><span id="result-count" role="status"></span></div>
 <nav aria-label="Все вопросы"><ol id="list">
-<li class="group">Основы и языки</li><li><a class="nav-link" href="#q1" data-number="1"><span>01</span>Зачем нужно ФП</a></li>
-<li><a class="nav-link" href="#q2" data-number="2"><span>02</span>Семейство Lisp</a></li>
-<li><a class="nav-link" href="#q3" data-number="3"><span>03</span>Erlang и Elixir</a></li>
-<li><a class="nav-link" href="#q4" data-number="4"><span>04</span>OCaml и F#</a></li>
-<li><a class="nav-link" href="#q5" data-number="5"><span>05</span>Haskell</a></li>
-<li><a class="nav-link" href="#q6" data-number="6"><span>06</span>Coq, Agda и Idris</a></li>
-<li class="group">Функции и данные</li><li><a class="nav-link" href="#q7" data-number="7"><span>07</span>Процедуры и функции</a></li>
-<li><a class="nav-link" href="#q8" data-number="8"><span>08</span>Чистота и тотальность</a></li>
-<li><a class="nav-link" href="#q9" data-number="9"><span>09</span>Хвостовая рекурсия</a></li>
-<li><a class="nav-link" href="#q10" data-number="10"><span>10</span>Почему рекурсия завершается</a></li>
-<li><a class="nav-link" href="#q11" data-number="11"><span>11</span>Неизменяемые структуры</a></li>
-<li><a class="nav-link" href="#q12" data-number="12"><span>12</span>Алгебраические типы</a></li>
-<li><a class="nav-link" href="#q13" data-number="13"><span>13</span>Функции высших порядков</a></li>
-<li><a class="nav-link" href="#q14" data-number="14"><span>14</span>Свёртки и MapReduce</a></li>
-<li><a class="nav-link" href="#q15" data-number="15"><span>15</span>Ленивость и генераторы</a></li>
-<li><a class="nav-link" href="#q16" data-number="16"><span>16</span>Замыкания</a></li>
-<li><a class="nav-link" href="#q17" data-number="17"><span>17</span>Объекты из замыканий и акторов</a></li>
-<li><a class="nav-link" href="#q18" data-number="18"><span>18</span>Мемоизация</a></li>
-<li><a class="nav-link" href="#q19" data-number="19"><span>19</span>Ссылочная прозрачность</a></li>
-<li class="group">Проверка программ</li><li><a class="nav-link" href="#q20" data-number="20"><span>20</span>Валидация и верификация</a></li>
-<li><a class="nav-link" href="#q21" data-number="21"><span>21</span>Виды тестирования</a></li>
-<li><a class="nav-link" href="#q22" data-number="22"><span>22</span>Компоненты и интеграция</a></li>
-<li><a class="nav-link" href="#q23" data-number="23"><span>23</span>REPL и обновление кода</a></li>
-<li><a class="nav-link" href="#q24" data-number="24"><span>24</span>Покрытие тестами</a></li>
-<li><a class="nav-link" href="#q25" data-number="25"><span>25</span>Исполняемые примеры</a></li>
-<li><a class="nav-link" href="#q26" data-number="26"><span>26</span>Эталонные снимки</a></li>
-<li><a class="nav-link" href="#q27" data-number="27"><span>27</span>Фаззинг и Monkey Testing</a></li>
-<li><a class="nav-link" href="#q28" data-number="28"><span>28</span>Тесты свойств</a></li>
-<li><a class="nav-link" href="#q29" data-number="29"><span>29</span>Статическая верификация</a></li>
-<li class="group">Типы и полиморфизм</li><li><a class="nav-link" href="#q30" data-number="30"><span>30</span>Значения первого класса</a></li>
-<li><a class="nav-link" href="#q31" data-number="31"><span>31</span>Системы типов</a></li>
-<li><a class="nav-link" href="#q32" data-number="32"><span>32</span>Типы как множества</a></li>
-<li><a class="nav-link" href="#q33" data-number="33"><span>33</span>Виды полиморфизма</a></li>
-<li><a class="nav-link" href="#q34" data-number="34"><span>34</span>Параметры и подтипы</a></li>
-<li><a class="nav-link" href="#q35" data-number="35"><span>35</span>Перегрузка и приведение</a></li>
-<li><a class="nav-link" href="#q36" data-number="36"><span>36</span>Управление в Smalltalk</a></li>
-<li><a class="nav-link" href="#q37" data-number="37"><span>37</span>Множественная диспетчеризация</a></li>
-<li><a class="nav-link" href="#q38" data-number="38"><span>38</span>Классы типов</a></li>
-<li><a class="nav-link" href="#q39" data-number="39"><span>39</span>Скрытый тип и выбор метода</a></li>
-<li class="group">Модели вычислений</li><li><a class="nav-link" href="#q40" data-number="40"><span>40</span>Модели вычислений</a></li>
-<li><a class="nav-link" href="#q41" data-number="41"><span>41</span>Лямбда-исчисление</a></li>
-<li><a class="nav-link" href="#q42" data-number="42"><span>42</span>Структурные программы</a></li>
-<li><a class="nav-link" href="#q43" data-number="43"><span>43</span>Переходы и defer</a></li>
-<li><a class="nav-link" href="#q44" data-number="44"><span>44</span>Исключения и замыкания</a></li>
-<li><a class="nav-link" href="#q45" data-number="45"><span>45</span>Условия и перезапуски</a></li>
-<li><a class="nav-link" href="#q46" data-number="46"><span>46</span>Области видимости</a></li>
-<li class="group">Монады</li><li><a class="nav-link" href="#q47" data-number="47"><span>47</span>Монады и bind</a></li>
-<li><a class="nav-link" href="#q48" data-number="48"><span>48</span>Связывание вычислений</a></li>
-<li><a class="nav-link" href="#q49" data-number="49"><span>49</span>Identity</a></li>
-<li><a class="nav-link" href="#q50" data-number="50"><span>50</span>Maybe, Either и Result</a></li>
-<li><a class="nav-link" href="#q51" data-number="51"><span>51</span>Монада State</a></li>
-<li><a class="nav-link" href="#q52" data-number="52"><span>52</span>Парсер-комбинаторы</a></li>
-<li class="group">Изменяемое состояние</li><li><a class="nav-link" href="#q53" data-number="53"><span>53</span>Неявные изменения</a></li>
-<li><a class="nav-link" href="#q54" data-number="54"><span>54</span>Кэш и конкуренция</a></li>
-<li><a class="nav-link" href="#q55" data-number="55"><span>55</span>Управление изменениями</a></li>
-<li><a class="nav-link" href="#q56" data-number="56"><span>56</span>Синхронизация и CAS</a></li>
+<li class="group">Основы и языки</li><li><a class="nav-link" href="#q1" data-number="1"><span>01</span><div>Причины широкого распространения элементов ФП: недостатки объектного анализа, параллелизм, формальные свойства.</div></a></li>
+<li><a class="nav-link" href="#q2" data-number="2"><span>02</span><div>Ключевые особенности семейства Lisp (Common Lisp, Scheme, Clojure).</div></a></li>
+<li><a class="nav-link" href="#q3" data-number="3"><span>03</span><div>Ключевые особенности Erlang/OTP и Elixir.</div></a></li>
+<li><a class="nav-link" href="#q4" data-number="4"><span>04</span><div>Ключевые особенности OCaml и F#.</div></a></li>
+<li><a class="nav-link" href="#q5" data-number="5"><span>05</span><div>Ключевые особенности Haskell.</div></a></li>
+<li><a class="nav-link" href="#q6" data-number="6"><span>06</span><div>Ключевые особенности Coq/Gallina, Agda, Idris.</div></a></li>
+<li class="group">Функции и данные</li><li><a class="nav-link" href="#q7" data-number="7"><span>07</span><div>Отличия процедурного подхода к программированию от функционального. Почему функции в C не функциональны?</div></a></li>
+<li><a class="nav-link" href="#q8" data-number="8"><span>08</span><div>Понятие чистой и грязной функции. Их достоинства и недостатки. Тотальность.</div></a></li>
+<li><a class="nav-link" href="#q9" data-number="9"><span>09</span><div>Циклы, рекурсия и хвостовая рекурсия.</div></a></li>
+<li><a class="nav-link" href="#q10" data-number="10"><span>10</span><div>Проблема остановки. Структурная или вполне обоснованная рекурсия.</div></a></li>
+<li><a class="nav-link" href="#q11" data-number="11"><span>11</span><div>Чисто функциональные структуры данных. Принципы работы. Достоинства и недостатки. Границы применимости подхода.</div></a></li>
+<li><a class="nav-link" href="#q12" data-number="12"><span>12</span><div>Алгебраический (индуктивный) тип данных. Сравнение с системой типов языка Си. Сопоставление с образцом.</div></a></li>
+<li><a class="nav-link" href="#q13" data-number="13"><span>13</span><div>Функции высших порядков. Каррирование. Комбинаторы и композиция функций. Бесточечный стиль.</div></a></li>
+<li><a class="nav-link" href="#q14" data-number="14"><span>14</span><div>Свёртки. Отображения. Фильтрация. Map-reduce.</div></a></li>
+<li><a class="nav-link" href="#q15" data-number="15"><span>15</span><div>Ленивые структуры данных, итераторы и генераторы. Побочные эффекты.</div></a></li>
+<li><a class="nav-link" href="#q16" data-number="16"><span>16</span><div>Замыкания (Closure). Изменяемое и неизменяемое состояние. Области видимости.</div></a></li>
+<li><a class="nav-link" href="#q17" data-number="17"><span>17</span><div>Имитация ООП через замыкания и акторную модель Erlang&#x27;а.</div></a></li>
+<li><a class="nav-link" href="#q18" data-number="18"><span>18</span><div>Мемоизация и вычислительная сложность.</div></a></li>
+<li><a class="nav-link" href="#q19" data-number="19"><span>19</span><div>Ссылочная прозрачность. Проверка на равенство. Возможности оптимизации и преобразования кода.</div></a></li>
+<li class="group">Проверка программ</li><li><a class="nav-link" href="#q20" data-number="20"><span>20</span><div>Валидация и верификация. Задачи и области применения.</div></a></li>
+<li><a class="nav-link" href="#q21" data-number="21"><span>21</span><div>Виды тестирования: функциональное, нагрузочное, стресс-, стабильности, безопасности, локализации и совместимости.</div></a></li>
+<li><a class="nav-link" href="#q22" data-number="22"><span>22</span><div>Причины разделения компонентного и интеграционного тестирования. Их отличия.</div></a></li>
+<li><a class="nav-link" href="#q23" data-number="23"><span>23</span><div>Read-Eval-Print-Loop применительно к задачам разработки и тестирования. Hot code reloading.</div></a></li>
+<li><a class="nav-link" href="#q24" data-number="24"><span>24</span><div>Test coverage как показатель качества. Альтернативы. Границы применимости.</div></a></li>
+<li><a class="nav-link" href="#q25" data-number="25"><span>25</span><div>doctest применительно к задачам документирования и тестирования.</div></a></li>
+<li><a class="nav-link" href="#q26" data-number="26"><span>26</span><div>Snapshot/Golden Master Testing. Область применения и механизм работы.</div></a></li>
+<li><a class="nav-link" href="#q27" data-number="27"><span>27</span><div>Fuzzy и Monkey Testing. Область применения и механизм работы.</div></a></li>
+<li><a class="nav-link" href="#q28" data-number="28"><span>28</span><div>Property-Based Testing. Область применения и механизм работы. Примеры свойств не из лабораторной работы.</div></a></li>
+<li><a class="nav-link" href="#q29" data-number="29"><span>29</span><div>Виды статической верификации: синтаксис и семантика, lint, системы типов, certified programming.</div></a></li>
+<li class="group">Типы и полиморфизм</li><li><a class="nav-link" href="#q30" data-number="30"><span>30</span><div>Понятие объекта первого класса в языках программирования. Примеры.</div></a></li>
+<li><a class="nav-link" href="#q31" data-number="31"><span>31</span><div>Виды систем типов: сильная/слабая, статическая и динамическая. Примеры.</div></a></li>
+<li><a class="nav-link" href="#q32" data-number="32"><span>32</span><div>Представление типов через теорию множеств: struct, union, размеченные объединения, рекурсивные типы, обобщённые типы. Примеры из современных языков.</div></a></li>
+<li><a class="nav-link" href="#q33" data-number="33"><span>33</span><div>Универсальный и специальный полиморфизм. Понятия и области применения.</div></a></li>
+<li><a class="nav-link" href="#q34" data-number="34"><span>34</span><div>Универсальный полиморфизм: параметрический и наследование. Примеры, границы применимости.</div></a></li>
+<li><a class="nav-link" href="#q35" data-number="35"><span>35</span><div>Специальный полиморфизм: перегрузка и приведение типов. Примеры, границы применимости.</div></a></li>
+<li><a class="nav-link" href="#q36" data-number="36"><span>36</span><div>Реализация базовых управляющих выражений в Smalltalk: условный оператор, оператор цикла.</div></a></li>
+<li><a class="nav-link" href="#q37" data-number="37"><span>37</span><div>Множественный полиморфизм. Область и примеры применения.</div></a></li>
+<li><a class="nav-link" href="#q38" data-number="38"><span>38</span><div>Классы типов. Примеры определений и использования. Отличие от классов.</div></a></li>
+<li><a class="nav-link" href="#q39" data-number="39"><span>39</span><div>Статический и динамический полиморфизм. Экзистенциальные типы.</div></a></li>
+<li class="group">Модели вычислений</li><li><a class="nav-link" href="#q40" data-number="40"><span>40</span><div>Влияние машины Тьюринга и машины фон Неймана на низкоуровневое программирование.</div></a></li>
+<li><a class="nav-link" href="#q41" data-number="41"><span>41</span><div>Лямбда-исчисление. Виды термов. Альфа-, бета- и эта-преобразования. Порядок редукции. Примеры.</div></a></li>
+<li><a class="nav-link" href="#q42" data-number="42"><span>42</span><div>Теорема Бёма — Якопини. Структурные элементы алгоритма. Аргументация за и против.</div></a></li>
+<li><a class="nav-link" href="#q43" data-number="43"><span>43</span><div>Go To. Аргументация за и против. Современные сценарии использования: автоматы, вложенные циклы, освобождение ресурсов. Механизм defer языка Go.</div></a></li>
+<li><a class="nav-link" href="#q44" data-number="44"><span>44</span><div>Нарушение структурной организации кода. Исключения. Исключения и замыкания.</div></a></li>
+<li><a class="nav-link" href="#q45" data-number="45"><span>45</span><div>Нарушение структурной организации кода. Состояния и перезапуски.</div></a></li>
+<li><a class="nav-link" href="#q46" data-number="46"><span>46</span><div>Нарушение структурной организации кода. Лексическая и динамическая область видимости переменных.</div></a></li>
+<li class="group">Монады</li><li><a class="nav-link" href="#q47" data-number="47"><span>47</span><div>Монады. Область применения, операции bind и return.</div></a></li>
+<li><a class="nav-link" href="#q48" data-number="48"><span>48</span><div>Монады. Связывание операций. Монада Identity, Maybe и State.</div></a></li>
+<li><a class="nav-link" href="#q49" data-number="49"><span>49</span><div>Монада Identity. Поведение, возможности по расширению функциональности.</div></a></li>
+<li><a class="nav-link" href="#q50" data-number="50"><span>50</span><div>Монада Maybe. Её аналоги: Optional, Either, Result, optional chaining, some-&gt;, some-&gt;&gt;</div></a></li>
+<li><a class="nav-link" href="#q51" data-number="51"><span>51</span><div>Монада State. Внутреннее устройство и принцип работы.</div></a></li>
+<li><a class="nav-link" href="#q52" data-number="52"><span>52</span><div>Парсер-комбинаторы. Почему это монада? Устройство и принципы работы.</div></a></li>
+<li class="group">Изменяемое состояние</li><li><a class="nav-link" href="#q53" data-number="53"><span>53</span><div>Опасности изменяемого состояния: неявные изменения, проблема эквивалентности, нарушение инвариантов.</div></a></li>
+<li><a class="nav-link" href="#q54" data-number="54"><span>54</span><div>Опасности изменяемого состояния: кэширование, многопоточность, сложность.</div></a></li>
+<li><a class="nav-link" href="#q55" data-number="55"><span>55</span><div>Борьба с изменяемым состоянием: инкапсуляция, двухфазный цикл жизни, инициализация вместо настройки.</div></a></li>
+<li><a class="nav-link" href="#q56" data-number="56"><span>56</span><div>Борьба с изменяемым состоянием в многопоточности: критические секции, compare-and-swap, локализация изменяемого состояния, эквивалентность трасс.</div></a></li>
 </ol></nav></aside><div class="shade"></div>
 <main><div class="wrap">
+<div id="sheet" hidden>
+<div class="sheet-head"><h1>Шпаргалка</h1>
+<div class="sheet-actions"><button id="print-sheet">Печать</button><a id="resume" href="#q1">К билету</a></div></div>
+<label class="sheet-filter"><input type="search" id="sheet-query" aria-label="Поиск по шпаргалке" placeholder="Номер, термин или тема"><span id="sheet-count" role="status"></span></label>
+<p id="no-results" hidden>Совпадений нет. Попробуй другое слово или номер билета.</p>
+<h2 class="chapter">Основы и языки</h2><section class="entry" data-id="1">
+<h3><a href="#q1"><span>01</span>Зачем нужно ФП</a></h3>
+<p>ФП отделяет преобразования данных от изменения состояния. Независимые вычисления проще распараллелить, чистые выражения — заменять равными.</p><div class="cues">Где теряется логика в иерархии объектов → Что можно считать параллельно → Почему допустимы оптимизации</div></section>
+<section class="entry" data-id="2">
+<h3><a href="#q2"><span>02</span>Семейство Lisp</a></h3>
+<p>Гомоиконичность — код представлен данными самого языка. Макрос преобразует форму до её выполнения.</p><div class="cues">S-выражение и цитирование → Макрос и обычная функция → Common Lisp — CLOS, Scheme — хвостовые вызовы, Clojure — JVM</div></section>
+<section class="entry" data-id="3">
+<h3><a href="#q3"><span>03</span>Erlang и Elixir</a></h3>
+<p>Актор — изолированный процесс со своим состоянием и почтовым ящиком. OTP даёт шаблоны серверов и надзора. Elixir работает на BEAM.</p><div class="cues">Отправка и receive → Супервизор и восстановление → Связь Elixir с Erlang</div></section>
+<section class="entry" data-id="4">
+<h3><a href="#q4"><span>04</span>OCaml и F#</a></h3>
+<p>OCaml и F# — языки семейства ML. Статический вывод типов, варианты данных, сопоставление с образцом и допустимая мутация.</p><div class="cues">Разбор None и Some → Модули и функторы OCaml → F# и платформа .NET</div></section>
+<section class="entry" data-id="5">
+<h3><a href="#q5"><span>05</span>Haskell</a></h3>
+<p>Haskell — чистый нестрогий язык со статическим выводом типов. Вычисление откладывается до спроса, эффекты описываются через IO.</p><div class="cues">Ленивость на бесконечном списке → Алгебраические типы и классы типов → Как выполняется IO</div></section>
+<section class="entry" data-id="6">
+<h3><a href="#q6"><span>06</span>Coq, Agda и Idris</a></h3>
+<p>Зависимый тип может ссылаться на значение. Свойство программы можно выразить типом, а доказательство проверить машинно.</p><div class="cues">Вектор длины n + 1 → Coq и язык Gallina → Agda, Idris и проверка завершения</div></section>
+<h2 class="chapter">Функции и данные</h2><section class="entry" data-id="7">
+<h3><a href="#q7"><span>07</span>Процедуры и функции</a></h3>
+<p>Процедура меняет состояние, чистая функция вычисляет результат по аргументам. В C функция может писать по указателю и менять глобальные данные.</p><div class="cues">Где хранится результат → Инкремент по адресу и по значению → Почему C не гарантирует чистоту</div></section>
+<section class="entry" data-id="8">
+<h3><a href="#q8"><span>08</span>Чистота и тотальность</a></h3>
+<p>Чистота — одинаковый результат при одинаковых входах без наблюдаемых эффектов. Тотальность — завершение с результатом на каждом допустимом входе.</p><div class="cues">Часы и печать как контрпримеры → Удобство тестирования и цена эффектов → Деление на ноль и Maybe</div></section>
+<section class="entry" data-id="9">
+<h3><a href="#q9"><span>09</span>Хвостовая рекурсия</a></h3>
+<p>Рекурсия повторяет вызов до базы. В хвостовой рекурсии после вызова ничего не остаётся делать. Состояние цикла переходит в аргументы.</p><div class="cues">База и шаг → Факториал с аккумулятором → Оптимизация стека и отложенные вычисления</div></section>
+<section class="entry" data-id="10">
+<h3><a href="#q10"><span>10</span>Почему рекурсия завершается</a></h3>
+<p>Общего решателя остановки нет. Завершение конкретной рекурсии доказывают спуском по структуре или строго убывающей мерой без бесконечных спусков.</p><div class="cues">Проблема остановки → Хвост конечного списка → Остаток в алгоритме Евклида</div></section>
+<section class="entry" data-id="11">
+<h3><a href="#q11"><span>11</span>Неизменяемые структуры</a></h3>
+<p>Персистентность — старые версии остаются доступны. Новая версия разделяет с ними неизменённые узлы и перестраивает путь изменения.</p><div class="cues">Добавление в голову за O(1) → Обновление дерева → Цена удержания старых версий</div></section>
+<section class="entry" data-id="12">
+<h3><a href="#q12"><span>12</span>Алгебраические типы</a></h3>
+<p>Сумма — выбор конструктора, произведение — все его поля. Рекурсивный тип ссылается на себя. Образец проверяет вариант и извлекает поля.</p><div class="cues">Empty или Node → struct и union с тегом → Ветви сопоставления</div></section>
+<section class="entry" data-id="13">
+<h3><a href="#q13"><span>13</span>Функции высших порядков</a></h3>
+<p>Функция высшего порядка принимает или возвращает функцию. Каррирование даёт цепочку одноаргументных функций. Композиция соединяет выход со входом.</p><div class="cues">Каррирование и частичное применение → Комбинатор без свободных переменных → Бесточечная запись f . g</div></section>
+<section class="entry" data-id="14">
+<h3><a href="#q14"><span>14</span>Свёртки и MapReduce</a></h3>
+<p>map преобразует элементы, filter отбирает, fold объединяет с аккумулятором. В MapReduce пары группируют по ключу перед свёрткой.</p><div class="cues">Порядок foldl и foldr → Частоты слов по ключу → Ассоциативность и перестановки</div></section>
+<section class="entry" data-id="15">
+<h3><a href="#q15"><span>15</span>Ленивость и генераторы</a></h3>
+<p>Ленивая структура вычисляет элементы по спросу. Итератор хранит позицию, генератор приостанавливается на yield. Эффект может произойти позже или вообще не произойти.</p><div class="cues">Когда нужен очередной элемент → Повторное чтение → Побочный эффект при обходе</div></section>
+<section class="entry" data-id="16">
+<h3><a href="#q16"><span>16</span>Замыкания</a></h3>
+<p>Замыкание — код функции и окружение её свободных переменных. Два замыкания могут видеть одну изменяемую ячейку.</p><div class="cues">Где определено имя → Захват значения или ячейки → Два независимых счётчика</div></section>
+<section class="entry" data-id="17">
+<h3><a href="#q17"><span>17</span>Объекты из замыканий и акторов</a></h3>
+<p>Объект можно представить замыканиями над общим состоянием или актором. У актора методы заменяются сообщениями, идентичность задаёт адрес процесса.</p><div class="cues">Закрытое состояние счётчика → Методы inc и get → Как процесс отправляет ответ</div></section>
+<section class="entry" data-id="18">
+<h3><a href="#q18"><span>18</span>Мемоизация</a></h3>
+<p>Мемоизация сохраняет результаты по аргументам. Время определяется числом разных подзадач и ценой каждой, память — размером кэша.</p><div class="cues">Повторные вызовы fib → От экспоненты к O(n) → Полнота ключа и цена памяти</div></section>
+<section class="entry" data-id="19">
+<h3><a href="#q19"><span>19</span>Ссылочная прозрачность</a></h3>
+<p>Ссылочная прозрачность — выражение можно заменить его значением без изменения наблюдаемого поведения. Равенство содержимого и идентичность различаются.</p><div class="cues">Подстановка → Общие ссылки и мутация → Устранение повторного вычисления</div></section>
+<h2 class="chapter">Проверка программ</h2><section class="entry" data-id="20">
+<h3><a href="#q20"><span>20</span>Валидация и верификация</a></h3>
+<p>Валидация проверяет, решена ли задача пользователя. Верификация проверяет, выполнены ли заданные требования.</p><div class="cues">Потребность и спецификация → Прототип и тест → Верная реализация ошибочного требования</div></section>
+<section class="entry" data-id="21">
+<h3><a href="#q21"><span>21</span>Виды тестирования</a></h3>
+<p>Вид теста определяется проверяемым свойством. Нагрузка — штатный поток, стресс — перегрузка, стабильность — длительная работа.</p><div class="cues">Функции и требования → Нагрузка, предел и время → Безопасность, локализация, совместимость</div></section>
+<section class="entry" data-id="22">
+<h3><a href="#q22"><span>22</span>Компоненты и интеграция</a></h3>
+<p>Компонентный тест проверяет часть отдельно, интеграционный — её взаимодействие с другими. При полном переборе совместных входов число комбинаций перемножается.</p><div class="cues">Изоляция и локализация ошибки → Сумма против произведения → Ошибка на границе модулей</div></section>
+<section class="entry" data-id="23">
+<h3><a href="#q23"><span>23</span>REPL и обновление кода</a></h3>
+<p>REPL читает, вычисляет, выводит и повторяет в одном окружении. Горячая замена обновляет код работающего процесса с учётом старого состояния.</p><div class="cues">Проверка гипотезы в REPL → Перенос в повторяемый тест → Совместимость данных после замены</div></section>
+<section class="entry" data-id="24">
+<h3><a href="#q24"><span>24</span>Покрытие тестами</a></h3>
+<p>Покрытие — доля выполненных строк, ветвей или условий. Оно не оценивает силу проверок. Мутационное тестирование проверяет, заметят ли тесты внесённую ошибку.</p><div class="cues">Что считаем → Обе ветви без границы 18 → Мутации и проверка требований</div></section>
+<section class="entry" data-id="25">
+<h3><a href="#q25"><span>25</span>Исполняемые примеры</a></h3>
+<p>doctest запускает примеры из документации и сверяет вывод с образцом. Документация одновременно служит исполняемой проверкой.</p><div class="cues">Пример сеанса с &gt;&gt;&gt; → Сравнение текста → Нестабильный вывод и граничные случаи</div></section>
+<section class="entry" data-id="26">
+<h3><a href="#q26"><span>26</span>Эталонные снимки</a></h3>
+<p>Snapshot или Golden Master — заранее проверенный эталон вывода. Повторный запуск показывает различия, которые нужно оценить до обновления эталона.</p><div class="cues">Фиксация входа и результата → Сравнение отчётов → Риск закрепить дефект</div></section>
+<section class="entry" data-id="27">
+<h3><a href="#q27"><span>27</span>Фаззинг и Monkey Testing</a></h3>
+<p>Фаззинг варьирует входные данные, Monkey Testing — действия пользователя. Нужны критерий сбоя и способ воспроизведения.</p><div class="cues">Повреждённый файл → Случайные действия в интерфейсе → Сохранение и сокращение сбоя</div></section>
+<section class="entry" data-id="28">
+<h3><a href="#q28"><span>28</span>Тесты свойств</a></h3>
+<p>Property-Based Testing проверяет общее свойство на сгенерированных входах. Shrinking упрощает контрпример, сохраняя ошибку.</p><div class="cues">Генератор и свойство → Уменьшение примера → Вне лаб — транспонирование и размеры матрицы</div></section>
+<section class="entry" data-id="29">
+<h3><a href="#q29"><span>29</span>Статическая верификация</a></h3>
+<p>Статическая верификация проверяет код без его запуска. Линтер ищет подозрительные места, типы ограничивают операции, доказательства подтверждают формальные свойства.</p><div class="cues">Синтаксис и разрешение имён → Lint и проверка типов → Что гарантирует доказательство</div></section>
+<h2 class="chapter">Типы и полиморфизм</h2><section class="entry" data-id="30">
+<h3><a href="#q30"><span>30</span>Значения первого класса</a></h3>
+<p>Значение первого класса можно хранить, передавать аргументом и возвращать как результат. Для функций это основа передачи поведения.</p><div class="cues">Функция в коллекции → Функция как аргумент → Возврат функции из функции</div></section>
+<section class="entry" data-id="31">
+<h3><a href="#q31"><span>31</span>Системы типов</a></h3>
+<p>Статическая и динамическая типизация различаются временем проверки. Сильную и слабую сравнивают по конкретным правилам совместимости и приведений.</p><div class="cues">Когда возникает ошибка → Неявные преобразования → Python и JavaScript на числе со строкой</div></section>
+<section class="entry" data-id="32">
+<h3><a href="#q32"><span>32</span>Типы как множества</a></h3>
+<p>Произведение хранит все поля, размеченная сумма — один вариант с тегом. Рекурсивный тип ссылается на себя, обобщённый принимает параметры типов.</p><div class="cues">Мощности пары и суммы → Общая память union и тег → Список с параметром a</div></section>
+<section class="entry" data-id="33">
+<h3><a href="#q33"><span>33</span>Виды полиморфизма</a></h3>
+<p>Универсальный полиморфизм — общий алгоритм или контракт для разных типов. Специальный — выбор перегрузки или приведение аргумента.</p><div class="cues">Параметры и подтипы → Перегрузка и приведение → filter и ограничение Ord</div></section>
+<section class="entry" data-id="34">
+<h3><a href="#q34"><span>34</span>Параметры и подтипы</a></h3>
+<p>Параметрический код работает с неизвестным типом. Полиморфизм подтипов разрешает операции базового контракта при сохранении его гарантий.</p><div class="cues">Что можно делать с произвольным a → Общий интерфейс фигур → Границы подстановки</div></section>
+<section class="entry" data-id="35">
+<h3><a href="#q35"><span>35</span>Перегрузка и приведение</a></h3>
+<p>Перегрузка выбирает реализацию по сигнатуре. Приведение меняет тип аргумента. Возможны неоднозначность выбора и потеря точности.</p><div class="cues">Две версии Math.abs → Целое плюс вещественное → Неоднозначность и округление</div></section>
+<section class="entry" data-id="36">
+<h3><a href="#q36"><span>36</span>Управление в Smalltalk</a></h3>
+<p>В Smalltalk условие — сообщение логическому объекту с двумя блоками. Цикл — сообщение блоку условия, вычисляемому заново.</p><div class="cues">Кто получает ifTrue:ifFalse: → Почему работает только одна ветвь → Повторная проверка в whileTrue:</div></section>
+<section class="entry" data-id="37">
+<h3><a href="#q37"><span>37</span>Множественная диспетчеризация</a></h3>
+<p>Множественная диспетчеризация выбирает метод по сочетанию типов аргументов. При одиночной динамической диспетчеризации решает тип получателя.</p><div class="cues">Один получатель или несколько типов → Две сигнатуры Julia → Когда возникает MethodError</div></section>
+<section class="entry" data-id="38">
+<h3><a href="#q38"><span>38</span>Классы типов</a></h3>
+<p>Класс типов задаёт доступные операции, экземпляр — реализацию для конкретного типа. Ограничение указывает, что требуется функции.</p><div class="cues">Класс и экземпляр → Сигнатура с Eq a → Отличие от класса объектов и законы</div></section>
+<section class="entry" data-id="39">
+<h3><a href="#q39"><span>39</span>Скрытый тип и выбор метода</a></h3>
+<p>Статический выбор реализации происходит до запуска, динамический — во время работы. Экзистенциальная упаковка скрывает тип и оставляет доступные операции.</p><div class="cues">Перегрузка и виртуальный метод → Кто выбирает скрытый тип → Почему разные упаковки нельзя свободно смешать</div></section>
+<h2 class="chapter">Модели вычислений</h2><section class="entry" data-id="40">
+<h3><a href="#q40"><span>40</span>Модели вычислений</a></h3>
+<p>Машина Тьюринга описывает вычислимость через ленту и переходы. Модель фон Неймана хранит команды и данные в памяти и задаёт цикл исполнения.</p><div class="cues">Головка, символ, состояние → Адрес, регистр, счётчик команд → Инкремент в двух моделях</div></section>
+<section class="entry" data-id="41">
+<h3><a href="#q41"><span>41</span>Лямбда-исчисление</a></h3>
+<p>Термы — переменная, абстракция и применение. α переименовывает, β подставляет без захвата, η убирает обёртку при отсутствии свободного параметра в функции.</p><div class="cues">Три терма → Подстановка в (λx.λy.x) y → Внешняя и внутренняя редукция на Ω</div></section>
+<section class="entry" data-id="42">
+<h3><a href="#q42"><span>42</span>Структурные программы</a></h3>
+<p>Теорема Бёма — Якопини даёт выразимость через последовательность, ветвление и повтор. Для замены переходов может потребоваться дополнительное состояние.</p><div class="cues">Три конструкции → Переход через переменную шага → Выразимость и читаемость</div></section>
+<section class="entry" data-id="43">
+<h3><a href="#q43"><span>43</span>Переходы и defer</a></h3>
+<p>goto передаёт управление метке. defer в Go регистрирует отложенный вызов на выходе из функции. Порядок вызовов обратный.</p><div class="cues">Автомат и выход из циклов → Общая очистка → Когда вычисляются аргументы defer</div></section>
+<section class="entry" data-id="44">
+<h3><a href="#q44"><span>44</span>Исключения и замыкания</a></h3>
+<p>Исключение передаёт управление активному обработчику. Замыкание сохраняет лексические привязки, но внешний try к моменту вызова может закончиться.</p><div class="cues">Путь по стеку → Где создано замыкание → Когда реально возникла ошибка</div></section>
+<section class="entry" data-id="45">
+<h3><a href="#q45"><span>45</span>Условия и перезапуски</a></h3>
+<p>В Common Lisp condition описывает ситуацию, restart задаёт способ продолжить работу. Обработчик выбирает восстановление, пока доступен контекст.</p><div class="cues">Сигнал условия → Установка перезапусков → Пропуск строки или подстановка цены</div></section>
+<section class="entry" data-id="46">
+<h3><a href="#q46"><span>46</span>Области видимости</a></h3>
+<p>Лексическое имя разрешается по месту определения. Динамическая переменная берёт активную привязку из контекста вызова.</p><div class="cues">Где искать имя → let и binding в Clojure → Восстановление прежней привязки</div></section>
+<h2 class="chapter">Монады</h2><section class="entry" data-id="47">
+<h3><a href="#q47"><span>47</span>Монады и bind</a></h3>
+<p>Монада связывает вычисления в контексте. return помещает значение в контекст, bind передаёт результат продолжению по правилу монады.</p><div class="cues">Типы return и bind → Цепочка поисков с Maybe → Левая, правая единица и ассоциативность</div></section>
+<section class="entry" data-id="48">
+<h3><a href="#q48"><span>48</span>Связывание вычислений</a></h3>
+<p>Identity передаёт значение, Maybe прекращает цепочку на Nothing, State передаёт ещё и обновлённое состояние.</p><div class="cues">Общее правило bind → Когда вызывается продолжение → Два деления со счётчиком шагов</div></section>
+<section class="entry" data-id="49">
+<h3><a href="#q49"><span>49</span>Identity</a></h3>
+<p>Identity — обёртка без дополнительных эффектов. Identity x &gt;&gt;= f даёт f x. Для журнала потребуется другой контекст и объединение записей.</p><div class="cues">Упаковка → Прямой вызов продолжения → Как расширить до Writer</div></section>
+<section class="entry" data-id="50">
+<h3><a href="#q50"><span>50</span>Maybe, Either и Result</a></h3>
+<p>Maybe — Just x или Nothing. bind пропускает продолжение при отсутствии. Either и Result дополнительно хранят причину ошибки.</p><div class="cues">Just 0 и Nothing → Optional.flatMap и optional chaining → some-&gt; и some-&gt;&gt; в Clojure</div></section>
+<section class="entry" data-id="51">
+<h3><a href="#q51"><span>51</span>Монада State</a></h3>
+<p>State — функция s → (a, s). Результат выбирает продолжение, обновлённое состояние становится его входом.</p><div class="cues">get, put и return → Как работает bind → Два шага счётчика с началом 7</div></section>
+<section class="entry" data-id="52">
+<h3><a href="#q52"><span>52</span>Парсер-комбинаторы</a></h3>
+<p>Парсер возвращает значение и остаток. pure не расходует ввод. bind выбирает следующий парсер по значению и запускает на остатке.</p><div class="cues">Успех, ошибка и альтернативы → Комбинаторы → Длина определяет разбор 3abc!</div></section>
+<h2 class="chapter">Изменяемое состояние</h2><section class="entry" data-id="53">
+<h3><a href="#q53"><span>53</span>Неявные изменения</a></h3>
+<p>Алиасинг — несколько ссылок на один объект. Запись через одну видна через другие. Инвариант — условие, которое операция обязана сохранять.</p><div class="cues">Неявное изменение → Когда подстановка ломается → Владелец и инвентарь игрока</div></section>
+<section class="entry" data-id="54">
+<h3><a href="#q54"><span>54</span>Кэш и конкуренция</a></h3>
+<p>Изменение зависимости делает кэш устаревшим. При конкуренции между чтением и записью возможны потеря обновления и публикация старого результата.</p><div class="cues">Что входит в ключ → Цена меняется во время расчёта → Версия данных и атомарная проверка</div></section>
+<section class="entry" data-id="55">
+<h3><a href="#q55"><span>55</span>Управление изменениями</a></h3>
+<p>Инкапсуляция ограничивает места записи. Две фазы разделяют сборку и чтение. Полная инициализация исключает недостроенные объекты.</p><div class="cues">Скрыть представление → Собрать и проверить → Передать обязательное в конструктор</div></section>
+<section class="entry" data-id="56">
+<h3><a href="#q56"><span>56</span>Синхронизация и CAS</a></h3>
+<p>Блокировка защищает критическую секцию. CAS записывает при совпадении с ожидаемым. Один владелец локализует изменения. Эквивалентные трассы дают одинаковые наблюдения.</p><div class="cues">Билет на последнее место → Конфликт CAS и актор → Коммутативность для порядка, идемпотентность для повторов</div></section>
+</div>
 <article class="ticket" id="q1" hidden>
 <div class="reading">
 <section data-title="Вопрос">
@@ -194,6 +439,10 @@ h1{font-size:28px}h2{font-size:20px}.prompt{font-size:15px}
 <h1>Зачем нужно ФП</h1><div class="prompt">Причины широкого распространения элементов ФП: недостатки объектного анализа, параллелизм, формальные свойства</div>
 <button class="recall" aria-expanded="true" aria-controls="speech1"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">ФП отделяет преобразования данных от изменения состояния. Независимые вычисления проще распараллелить, чистые выражения — заменять равными.</p>
+<h2>План рассказа</h2><ol><li>Где теряется логика в иерархии объектов</li><li>Что можно считать параллельно</li><li>Почему допустимы оптимизации</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/src/Interpolation.hs#L13" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Формулы интерполяции вынесли в чистые функции, ввод и вывод оставили в Main.</span></li></ul></div>
 <div id="speech1" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Я бы выделил три причины. Во-первых, для одной задачи часто нужно менять сразу несколько объектов. Если правила разбросаны по их методам, трудно понять, от чего зависит результат. В ФП можно явно передать все данные одной функции.</p>
 <p>Во-вторых, независимые вычисления над неизменяемыми данными проще выполнять параллельно. В-третьих, чистое выражение можно заменить его значением. На этом основаны многие оптимизации, рефакторинги и доказательства свойств программы.</p></section>
@@ -260,6 +509,10 @@ h1{font-size:28px}h2{font-size:20px}.prompt{font-size:15px}
 <h1>Семейство Lisp</h1><div class="prompt">Ключевые особенности семейства Lisp (Common Lisp, Scheme, Clojure)</div>
 <button class="recall" aria-expanded="true" aria-controls="speech2"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Гомоиконичность — код представлен данными самого языка. Макрос преобразует форму до её выполнения.</p>
+<h2>План рассказа</h2><ol><li>S-выражение и цитирование</li><li>Макрос и обычная функция</li><li>Common Lisp — CLOS, Scheme — хвостовые вызовы, Clojure — JVM</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech2" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Главная особенность Lisp в том, что программа записана в виде структур данных самого языка. Это называют гомоиконичностью. Поэтому макрос может получить код, преобразовать его и вернуть новый код.</p>
 <p>В Common Lisp есть развитая объектная система CLOS. В Scheme особенно важны лексические области видимости и гарантированная хвостовая рекурсия. Clojure работает в том числе на JVM и делает упор на неизменяемые коллекции.</p></section>
@@ -324,6 +577,10 @@ h1{font-size:28px}h2{font-size:20px}.prompt{font-size:15px}
 <h1>Erlang и Elixir</h1><div class="prompt">Ключевые особенности Erlang/OTP и Elixir</div>
 <button class="recall" aria-expanded="true" aria-controls="speech3"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Актор — изолированный процесс со своим состоянием и почтовым ящиком. OTP даёт шаблоны серверов и надзора. Elixir работает на BEAM.</p>
+<h2>План рассказа</h2><ol><li>Отправка и receive</li><li>Супервизор и восстановление</li><li>Связь Elixir с Erlang</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech3" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>В Erlang параллельная программа состоит из лёгких процессов. У каждого своё состояние и почтовый ящик. Процессы обмениваются сообщениями, а получатель выбирает подходящее сообщение через <code>receive</code>.</p>
 <p>OTP даёт готовые схемы для серверов и надзора за процессами. Если процесс падает, супервизор может его перезапустить. Elixir работает на той же виртуальной машине BEAM, использует OTP и добавляет свой синтаксис и макросы.</p></section>
@@ -388,6 +645,10 @@ h1{font-size:28px}h2{font-size:20px}.prompt{font-size:15px}
 <h1>OCaml и F#</h1><div class="prompt">Ключевые особенности OCaml и F#</div>
 <button class="recall" aria-expanded="true" aria-controls="speech4"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">OCaml и F# — языки семейства ML. Статический вывод типов, варианты данных, сопоставление с образцом и допустимая мутация.</p>
+<h2>План рассказа</h2><ol><li>Разбор None и Some</li><li>Модули и функторы OCaml</li><li>F# и платформа .NET</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech4" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>OCaml и F# относятся к семейству ML. У обоих статическая типизация с выводом типов, функции первого класса, алгебраические типы и сопоставление с образцом. Можно писать функционально и при необходимости менять состояние.</p>
 <p>Из особенностей OCaml я бы выделил модули и функторы, то есть модули, которые строятся из других модулей. У F# важна интеграция с .NET.</p></section>
@@ -455,6 +716,10 @@ h1{font-size:28px}h2{font-size:20px}.prompt{font-size:15px}
 <h1>Haskell</h1><div class="prompt">Ключевые особенности Haskell</div>
 <button class="recall" aria-expanded="true" aria-controls="speech5"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Haskell — чистый нестрогий язык со статическим выводом типов. Вычисление откладывается до спроса, эффекты описываются через IO.</p>
+<h2>План рассказа</h2><ol><li>Ленивость на бесконечном списке</li><li>Алгебраические типы и классы типов</li><li>Как выполняется IO</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/src/Euler18.hs#L50" target="_blank" rel="noopener">ЛР 1 ↗</a><span>Через iterate строили бесконечные уровни путей.</span></li><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L7" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Задали параметрический словарь Dict k v.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/app/Main.hs#L14" target="_blank" rel="noopener">ЛР 3 ↗</a><span>В IO читали точки и печатали результаты.</span></li></ul></div>
 <div id="speech5" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Haskell — чистый функциональный язык с нестрогой семантикой. Аргумент можно не вычислять, если он не нужен для результата. Обычно вычисление откладывают и при повторном обращении используют уже полученное значение.</p>
 <p>Типизация статическая, есть вывод типов, алгебраические типы и классы типов. Для работы с внешним миром используют действия типа <code>IO a</code>. Чистая функция может построить такое действие, а при его выполнении произойдёт эффект.</p></section>
@@ -521,6 +786,10 @@ main = print (take 3 evens)</code></pre>
 <h1>Coq, Agda и Idris</h1><div class="prompt">Ключевые особенности Coq/Gallina, Agda, Idris</div>
 <button class="recall" aria-expanded="true" aria-controls="speech6"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Зависимый тип может ссылаться на значение. Свойство программы можно выразить типом, а доказательство проверить машинно.</p>
+<h2>План рассказа</h2><ol><li>Вектор длины n + 1</li><li>Coq и язык Gallina</li><li>Agda, Idris и проверка завершения</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech6" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>В Coq, Agda и Idris есть зависимые типы. Это значит, что тип может зависеть от конкретного значения. Так часть требований к программе можно записать прямо в её типе.</p>
 <p>Coq — система доказательства теорем, а Gallina — язык, на котором в ней задают определения и утверждения. В Agda доказательства тоже записывают как программы. Idris ориентирован в том числе на разработку исполняемых программ с такими гарантиями.</p></section>
@@ -587,6 +856,10 @@ main = print (take 3 evens)</code></pre>
 <h1>Процедуры и функции</h1><div class="prompt">Отличия процедурного подхода к программированию от функционального. Почему функции в C не функциональны?</div>
 <button class="recall" aria-expanded="true" aria-controls="speech7"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Процедура меняет состояние, чистая функция вычисляет результат по аргументам. В C функция может писать по указателю и менять глобальные данные.</p>
+<h2>План рассказа</h2><ol><li>Где хранится результат</li><li>Инкремент по адресу и по значению</li><li>Почему C не гарантирует чистоту</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/java/Problem18.java#L20" target="_blank" rel="noopener">ЛР 1 ↗</a><span>Сравнивали циклы Java и рекурсивный поиск максимального пути на Haskell.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/app/Main.hs#L72" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Ввод и печать отделили от вычисления нового окна.</span></li></ul></div>
 <div id="speech7" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>В процедурном подходе я описываю, какими командами изменить состояние. В функциональном — какое значение получить из входных данных.</p>
 <p>В C слово «функция» обозначает подпрограмму. Она может менять память по указателю или читать глобальные данные. Поэтому сам факт, что программа состоит из функций, ещё ничего не говорит о её чистоте. Отдельную чистую функцию на C написать можно.</p></section>
@@ -651,6 +924,10 @@ unsigned inc(unsigned x) { return x + 1u; }
 <h1>Чистота и тотальность</h1><div class="prompt">Понятие чистой и грязной функции. Их достоинства и недостатки. Тотальность</div>
 <button class="recall" aria-expanded="true" aria-controls="speech8"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Чистота — одинаковый результат при одинаковых входах без наблюдаемых эффектов. Тотальность — завершение с результатом на каждом допустимом входе.</p>
+<h2>План рассказа</h2><ol><li>Часы и печать как контрпримеры</li><li>Удобство тестирования и цена эффектов</li><li>Деление на ноль и Maybe</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L47" target="_blank" rel="noopener">ЛР 2 ↗</a><span>insert строит новое дерево без изменения старого.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/app/Main.hs#L52" target="_blank" rel="noopener">ЛР 3 ↗</a><span>readPoint читает поток, а parsePoint чисто разбирает строку.</span></li></ul></div>
 <div id="speech8" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>У чистой функции результат зависит только от аргументов, и у вызова нет наблюдаемых побочных эффектов. Если хотя бы одно условие нарушено, функцию называют грязной.</p>
 <p>Чистую функцию проще тестировать и кэшировать. Для ввода-вывода всё равно нужны эффекты, поэтому их удобно отделять от расчётов. Тотальность — отдельное свойство. Для каждого допустимого входа вычисление должно завершиться и вернуть результат.</p></section>
@@ -708,6 +985,10 @@ main = print (map (divide (10::Integer)) [2,0])</code></pre>
 <h1>Хвостовая рекурсия</h1><div class="prompt">Циклы, рекурсия и хвостовая рекурсия</div>
 <button class="recall" aria-expanded="true" aria-controls="speech9"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Рекурсия повторяет вызов до базы. В хвостовой рекурсии после вызова ничего не остаётся делать. Состояние цикла переходит в аргументы.</p>
+<h2>План рассказа</h2><ol><li>База и шаг</li><li>Факториал с аккумулятором</li><li>Оптимизация стека и отложенные вычисления</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/src/Euler18.hs#L24" target="_blank" rel="noopener">ЛР 1 ↗</a><span>Сравнивали ветвление rec с хвостовой tailRec, где merge обновляет аккумулятор.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/app/Main.hs#L82" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Передавали обновлённые окна в следующий вызов loop.</span></li></ul></div>
 <div id="speech9" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Цикл хранит текущее состояние в переменных. В рекурсии те же данные можно передавать аргументами следующего вызова. Нужны условие остановки и шаг, который к нему приближает.</p>
 <p>Рекурсия хвостовая, когда результат рекурсивного вызова сразу становится результатом текущего. Тогда при поддержке хвостовых вызовов среда может переиспользовать кадр стека.</p></section>
@@ -771,6 +1052,10 @@ def fac_inner(n, acc):
 <h1>Почему рекурсия завершается</h1><div class="prompt">Проблема остановки. Структурная или вполне обоснованная рекурсия</div>
 <button class="recall" aria-expanded="true" aria-controls="speech10"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Общего решателя остановки нет. Завершение конкретной рекурсии доказывают спуском по структуре или строго убывающей мерой без бесконечных спусков.</p>
+<h2>План рассказа</h2><ol><li>Проблема остановки</li><li>Хвост конечного списка</li><li>Остаток в алгоритме Евклида</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/src/Euler18.hs#L28" target="_blank" rel="noopener">ЛР 1 ↗</a><span>При поиске пути отбрасывали обработанную строку.</span></li><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L55" target="_blank" rel="noopener">ЛР 2 ↗</a><span>lookup спускается в поддерево до совпадения или Empty.</span></li></ul></div>
 <div id="speech10" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Проблема остановки состоит в том, чтобы по программе и её входу определить, завершится ли вычисление. Алгоритма, который всегда правильно решает это для произвольных программ, нет.</p>
 <p>Для конкретной функции завершение часто можно доказать. В структурной рекурсии мы переходим к части исходной структуры. В общем случае задаём вполне обоснованный порядок, в котором нет бесконечной убывающей цепочки, и доказываем уменьшение на каждом шаге.</p></section>
@@ -841,6 +1126,10 @@ length (Cons x xs) = 1 + length xs
 <h1>Неизменяемые структуры</h1><div class="prompt">Чисто функциональные структуры данных. Принципы работы. Достоинства и недостатки. Границы применимости подхода</div>
 <button class="recall" aria-expanded="true" aria-controls="speech11"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Персистентность — старые версии остаются доступны. Новая версия разделяет с ними неизменённые узлы и перестраивает путь изменения.</p>
+<h2>План рассказа</h2><ol><li>Добавление в голову за O(1)</li><li>Обновление дерева</li><li>Цена удержания старых версий</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L47" target="_blank" rel="noopener">ЛР 2 ↗</a><span>При вставке перестраивали путь до ключа и переиспользовали остальные поддеревья.</span></li></ul></div>
 <div id="speech11" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Чисто функциональная структура после обновления даёт новую версию, а старая остаётся доступной. Чтобы не копировать всё, версии разделяют неизменившиеся узлы.</p>
 <p>Это удобно для отката и одновременного чтения. Цена зависит от того, сколько узлов надо перестроить и какие старые версии остаются в памяти. Для частой записи по случайному индексу обычный связный список неудачен.</p></section>
@@ -895,6 +1184,10 @@ main = print (xs,ys)</code></pre>
 <h1>Алгебраические типы</h1><div class="prompt">Алгебраический (индуктивный) тип данных. Сравнение с системой типов языка Си. Сопоставление с образцом</div>
 <button class="recall" aria-expanded="true" aria-controls="speech12"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Сумма — выбор конструктора, произведение — все его поля. Рекурсивный тип ссылается на себя. Образец проверяет вариант и извлекает поля.</p>
+<h2>План рассказа</h2><ol><li>Empty или Node</li><li>struct и union с тегом</li><li>Ветви сопоставления</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L7" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Задали Dict через Empty и Node, разбирали варианты в lookup.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/src/Stream.hs#L14" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Задали четыре варианта Method и запись Window.</span></li></ul></div>
 <div id="speech12" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Алгебраический тип задают через сумму и произведение. Сумма означает выбор одного конструктора, произведение — наличие всех его полей. Если в полях встречается сам тип, можно строить рекурсивные значения.</p>
 <p>В C произведению соответствует <code>struct</code>. Для аналога размеченной суммы обычно нужны <code>union</code> и отдельный тег. При сопоставлении с образцом мы сразу проверяем конструктор и извлекаем его поля.</p></section>
@@ -956,6 +1249,10 @@ main = print (map area [Square 3, Rect 2 4])</code></pre>
 <h1>Функции высших порядков</h1><div class="prompt">Функции высших порядков. Каррирование. Комбинаторы и композиция функций. Бесточечный стиль</div>
 <button class="recall" aria-expanded="true" aria-controls="speech13"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Функция высшего порядка принимает или возвращает функцию. Каррирование даёт цепочку одноаргументных функций. Композиция соединяет выход со входом.</p>
+<h2>План рассказа</h2><ol><li>Каррирование и частичное применение</li><li>Комбинатор без свободных переменных</li><li>Бесточечная запись f . g</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/src/Euler18.hs#L41" target="_blank" rel="noopener">ЛР 1 ↗</a><span>Составили maximum и foldr без явного аргумента списка.</span></li><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L95" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Передавали преобразование в map словаря.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/src/Stream.hs#L54" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Зафиксировали метод и узлы, получив функцию от x.</span></li></ul></div>
 <div id="speech13" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Функция высшего порядка принимает функцию или возвращает её. Каррирование превращает функцию от пары в цепочку функций одного аргумента. Когда я уже передал первый аргумент и получил новую функцию, это частичное применение.</p>
 <p>Композиция передаёт результат одной функции другой. В бесточечном стиле я собираю преобразование из функций без явного параметра данных. В лямбда-исчислении комбинатор — замкнутый терм, то есть терм без свободных переменных.</p></section>
@@ -1040,6 +1337,10 @@ inc2' 1 -- # =&gt; 3
 <h1>Свёртки и MapReduce</h1><div class="prompt">Свёртки. Отображения. Фильтрация. Map-reduce</div>
 <button class="recall" aria-expanded="true" aria-controls="speech14"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">map преобразует элементы, filter отбирает, fold объединяет с аккумулятором. В MapReduce пары группируют по ключу перед свёрткой.</p>
+<h2>План рассказа</h2><ol><li>Порядок foldl и foldr</li><li>Частоты слов по ключу</li><li>Ассоциативность и перестановки</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/src/Euler18.hs#L53" target="_blank" rel="noopener">ЛР 1 ↗</a><span>Отбирали полные пути и свёрткой находили максимум.</span></li><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L85" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Реализовали filter, map и обе свёртки дерева.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/src/Interpolation.hs#L29" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Считали многочлен Ньютона через foldr.</span></li></ul></div>
 <div id="speech14" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p><code>map</code> преобразует каждый элемент, <code>filter</code> оставляет элементы по условию, а свёртка объединяет их с аккумулятором по заданному правилу. Для свёртки важны начальное значение и порядок обработки.</p>
 <p>В MapReduce на этапе map получаем пары ключ–значение. Затем система группирует их по ключу, а reduce обрабатывает каждую группу. Для объединения частичных результатов с разной расстановкой скобок нужна ассоциативность.</p></section>
@@ -1113,6 +1414,10 @@ foldl (+) 0 [1,2,3]
 <h1>Ленивость и генераторы</h1><div class="prompt">Ленивые структуры данных, итераторы и генераторы. Побочные эффекты</div>
 <button class="recall" aria-expanded="true" aria-controls="speech15"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Ленивая структура вычисляет элементы по спросу. Итератор хранит позицию, генератор приостанавливается на yield. Эффект может произойти позже или вообще не произойти.</p>
+<h2>План рассказа</h2><ol><li>Когда нужен очередной элемент</li><li>Повторное чтение</li><li>Побочный эффект при обходе</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/src/Euler18.hs#L65" target="_blank" rel="noopener">ЛР 1 ↗</a><span>Из бесконечного paths брали только уровень нужной глубины.</span></li></ul></div>
 <div id="speech15" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>У ленивой структуры элементы вычисляются по мере спроса. Итератор хранит позицию обхода и выдаёт следующий элемент. Генератор позволяет описать такой обход функцией, которая приостанавливается на <code>yield</code> и потом продолжает с того же места.</p>
 <p>Отсюда проблема с эффектами. Момент создания последовательности и момент выполнения действия могут сильно различаться. Если элемент никто не запросит, эффект может вообще не произойти.</p></section>
@@ -1196,6 +1501,10 @@ main = print (take 1 xs)</code></pre>
 <h1>Замыкания</h1><div class="prompt">Замыкания (Closure). Изменяемое и неизменяемое состояние. Области видимости</div>
 <button class="recall" aria-expanded="true" aria-controls="speech16"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Замыкание — код функции и окружение её свободных переменных. Два замыкания могут видеть одну изменяемую ячейку.</p>
+<h2>План рассказа</h2><ol><li>Где определено имя</li><li>Захват значения или ячейки</li><li>Два независимых счётчика</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/src/Euler18.hs#L57" target="_blank" rel="noopener">ЛР 1 ↗</a><span>Предикат complete захватывает глубину треугольника.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/src/Interpolation.hs#L22" target="_blank" rel="noopener">ЛР 3 ↗</a><span>newton возвращает evaluate с доступом к узлам и коэффициентам.</span></li></ul></div>
 <div id="speech16" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Замыкание — это функция вместе с окружением, которое нужно для доступа к её свободным переменным. При лексической области видимости эти имена определяются по месту создания функции.</p>
 <p>Если захвачено неизменяемое значение, оно остаётся тем же. Если захвачена изменяемая ячейка, несколько замыканий могут видеть изменения друг друга даже после выхода из внешней функции.</p></section>
@@ -1260,6 +1569,10 @@ main = print (map ($ 4) [makeAdder 3, makeAdder 10])</code></pre>
 <h1>Объекты из замыканий и акторов</h1><div class="prompt">Имитация ООП через замыкания и акторную модель Erlang'а</div>
 <button class="recall" aria-expanded="true" aria-controls="speech17"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Объект можно представить замыканиями над общим состоянием или актором. У актора методы заменяются сообщениями, идентичность задаёт адрес процесса.</p>
+<h2>План рассказа</h2><ol><li>Закрытое состояние счётчика</li><li>Методы inc и get</li><li>Как процесс отправляет ответ</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech17" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Для имитации объекта нужны закрытое состояние и набор доступных операций. При реализации через функции методы — это замыкания над общей переменной. В Erlang состояние хранится в аргументах рекурсивного цикла процесса, а роль методов играют сообщения.</p>
 <p>Ссылка на объект здесь соответствует идентификатору процесса. В отличие от обычного вызова метода, отправка сообщения сама по себе не возвращает результат операции.</p></section>
@@ -1344,6 +1657,10 @@ description(Dog).      % =&gt; Buddy is 2 years old__ok
 <h1>Мемоизация</h1><div class="prompt">Мемоизация и вычислительная сложность</div>
 <button class="recall" aria-expanded="true" aria-controls="speech18"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Мемоизация сохраняет результаты по аргументам. Время определяется числом разных подзадач и ценой каждой, память — размером кэша.</p>
+<h2>План рассказа</h2><ol><li>Повторные вызовы fib</li><li>От экспоненты к O(n)</li><li>Полнота ключа и цена памяти</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/src/Euler18.hs#L32" target="_blank" rel="noopener">ЛР 1 ↗</a><span>Убирали повторы слиянием строк снизу вверх. Это динамическое программирование без кэша вызовов.</span></li></ul></div>
 <div id="speech18" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Мемоизация — это сохранение результата вызова по его аргументам. При повторном запросе той же подзадачи я беру готовый ответ. Выигрыш появляется, когда подзадачи повторяются и вычисление дороже поиска в кэше.</p>
 <p>Сложность я оцениваю по числу разных подзадач и стоимости каждой. При этом нужно учитывать память под кэш и все данные, от которых зависит результат.</p></section>
@@ -1423,6 +1740,10 @@ dur(lambda: fib(32)) # =&gt; dur:  2.8848648071289062e-05
 <h1>Ссылочная прозрачность</h1><div class="prompt">Ссылочная прозрачность. Проверка на равенство. Возможности оптимизации и преобразования кода</div>
 <button class="recall" aria-expanded="true" aria-controls="speech19"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Ссылочная прозрачность — выражение можно заменить его значением без изменения наблюдаемого поведения. Равенство содержимого и идентичность различаются.</p>
+<h2>План рассказа</h2><ol><li>Подстановка</li><li>Общие ссылки и мутация</li><li>Устранение повторного вычисления</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L124" target="_blank" rel="noopener">ЛР 2 ↗</a><span>В Eq сравнивали пары ключ–значение по порядку, независимо от формы дерева.</span></li></ul></div>
 <div id="speech19" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Выражение ссылочно прозрачно, если его можно заменить соответствующим значением без изменения наблюдаемого поведения программы. Поэтому повторное вычисление можно вынести в переменную или, наоборот, подставить выражение вместо неё.</p>
 <p>При этом равенства содержимого может быть мало. Если программа проверяет идентичность объектов или меняет один через ссылку, она способна различить два равных значения.</p></section>
@@ -1480,6 +1801,10 @@ main = let y = f 3 in print (f 3 + f 3, y+y)</code></pre>
 <h1>Валидация и верификация</h1><div class="prompt">Валидация и верификация. Задачи и области применения</div>
 <button class="recall" aria-expanded="true" aria-controls="speech20"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Валидация проверяет, решена ли задача пользователя. Верификация проверяет, выполнены ли заданные требования.</p>
+<h2>План рассказа</h2><ol><li>Потребность и спецификация</li><li>Прототип и тест</li><li>Верная реализация ошибочного требования</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/test/Main.hs#L140" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Проверяли требование выдавать точки до конца ввода. Это верификация.</span></li></ul></div>
 <div id="speech20" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Валидация отвечает на вопрос, решает ли система задачу пользователя. Верификация — соответствует ли реализация сформулированным требованиям. Критерий у них разный, поэтому можно успешно пройти верификацию и провалить валидацию.</p>
 <p>Для валидации подходят наблюдение за работой пользователя и проверка прототипа. Для верификации — тесты, статический анализ и доказательство свойств.</p></section>
@@ -1537,6 +1862,10 @@ main = let y = f 3 in print (f 3 + f 3, y+y)</code></pre>
 <h1>Виды тестирования</h1><div class="prompt">Виды тестирования: функциональное, нагрузочное, стресс-, стабильности, безопасности, локализации и совместимости</div>
 <button class="recall" aria-expanded="true" aria-controls="speech21"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Вид теста определяется проверяемым свойством. Нагрузка — штатный поток, стресс — перегрузка, стабильность — длительная работа.</p>
+<h2>План рассказа</h2><ol><li>Функции и требования</li><li>Нагрузка, предел и время</li><li>Безопасность, локализация, совместимость</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/test/Main.hs#L34" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Проверяли поведение операций словаря.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/test/Main.hs#L52" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Проверяли сетку вывода и обработку граничных входов.</span></li></ul></div>
 <div id="speech21" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Вид тестирования зависит от того, что именно проверяют. Функциональное проверяет поведение по требованиям. Нагрузочное показывает работу при заданном потоке запросов, стресс-тестирование — за пределами расчётной нагрузки, а тестирование стабильности выявляет ухудшение со временем.</p>
 <p>Отдельно проверяют безопасность, например разграничение доступа, локализацию под конкретный язык и регион и совместимость с разными платформами.</p></section>
@@ -1620,6 +1949,10 @@ main = let y = f 3 in print (f 3 + f 3, y+y)</code></pre>
 <h1>Компоненты и интеграция</h1><div class="prompt">Причины разделения компонентного и интеграционного тестирования. Их отличия</div>
 <button class="recall" aria-expanded="true" aria-controls="speech22"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Компонентный тест проверяет часть отдельно, интеграционный — её взаимодействие с другими. При полном переборе совместных входов число комбинаций перемножается.</p>
+<h2>План рассказа</h2><ol><li>Изоляция и локализация ошибки</li><li>Сумма против произведения</li><li>Ошибка на границе модулей</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/test/Main.hs#L36" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Проверяли операции через интерфейс Dict.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/test/Main.hs#L109" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Запускали lab3 отдельным процессом и проверяли вывод и код завершения.</span></li></ul></div>
 <div id="speech22" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Компонентный тест проверяет одну часть программы в изоляции. Интеграционный проверяет, как части взаимодействуют. Их разделяют, потому что на уровне компонента проще перебрать граничные случаи и локализовать ошибку. При совместном переборе число комбинаций быстро растёт.</p>
 <p>Даже полностью проверенные компоненты можно неправильно соединить. Поэтому на интеграции я проверяю передачу данных, порядок вызовов и обработку ошибок.</p></section>
@@ -1682,6 +2015,10 @@ def f1_2(a1, b1, a2, b2):
 <h1>REPL и обновление кода</h1><div class="prompt">Read-Eval-Print-Loop применительно к задачам разработки и тестирования. Hot code reloading</div>
 <button class="recall" aria-expanded="true" aria-controls="speech23"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">REPL читает, вычисляет, выводит и повторяет в одном окружении. Горячая замена обновляет код работающего процесса с учётом старого состояния.</p>
+<h2>План рассказа</h2><ol><li>Проверка гипотезы в REPL</li><li>Перенос в повторяемый тест</li><li>Совместимость данных после замены</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech23" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>REPL — это цикл чтения выражения, вычисления в текущем окружении, вывода результата и ожидания следующей команды. Он удобен, когда я хочу быстро проверить гипотезу на уже загруженных данных. Удачный пример стоит сохранить как тест, чтобы повторить его с чистого запуска.</p>
 <p>Hot code reloading — замена кода без остановки работающей системы. Тут важно, совместим ли новый код с состоянием, которое осталось от старого.</p></section>
@@ -1766,6 +2103,10 @@ def f1_2(a1, b1, a2, b2):
 <h1>Покрытие тестами</h1><div class="prompt">Test coverage как показатель качества. Альтернативы. Границы применимости</div>
 <button class="recall" aria-expanded="true" aria-controls="speech24"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Покрытие — доля выполненных строк, ветвей или условий. Оно не оценивает силу проверок. Мутационное тестирование проверяет, заметят ли тесты внесённую ошибку.</p>
+<h2>План рассказа</h2><ol><li>Что считаем</li><li>Обе ветви без границы 18</li><li>Мутации и проверка требований</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/test/Main.hs#L93" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Проверяли нулевой шаг, NaN и размер окна. Это граничные тесты, не измерение покрытия.</span></li></ul></div>
 <div id="speech24" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Покрытие показывает, какая доля выбранных элементов программы выполнилась во время тестов. Можно считать строки, ветви или исходы отдельных условий. Покрытие помогает найти непроверенный код, но ничего не говорит о том, насколько хорошо тест проверяет результат.</p>
 <p>Я бы дополнил его проверками границ и требований, а силу тестов оценил мутационным тестированием — обнаружат ли они специально внесённую ошибку.</p></section>
@@ -1848,6 +2189,10 @@ IndexError: list index out of range
 <h1>Исполняемые примеры</h1><div class="prompt"><code>doctest</code> применительно к задачам документирования и тестирования</div>
 <button class="recall" aria-expanded="true" aria-controls="speech25"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">doctest запускает примеры из документации и сверяет вывод с образцом. Документация одновременно служит исполняемой проверкой.</p>
+<h2>План рассказа</h2><ol><li>Пример сеанса с &gt;&gt;&gt;</li><li>Сравнение текста</li><li>Нестабильный вывод и граничные случаи</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech25" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Идея doctest в том, что пример в документации одновременно служит тестом. Инструмент находит записанный сеанс интерпретатора, исполняет выражение и сравнивает фактический вывод с ожидаемым.</p>
 <p>Так удобно проверять короткие примеры использования API. Если вывод зависит от времени или порядка элементов, пример надо сделать воспроизводимым. Граничные случаи обычно проверяют отдельно.</p></section>
@@ -1949,6 +2294,10 @@ ok
 <h1>Эталонные снимки</h1><div class="prompt">Snapshot/Golden Master Testing. Область применения и механизм работы</div>
 <button class="recall" aria-expanded="true" aria-controls="speech26"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Snapshot или Golden Master — заранее проверенный эталон вывода. Повторный запуск показывает различия, которые нужно оценить до обновления эталона.</p>
+<h2>План рассказа</h2><ol><li>Фиксация входа и результата</li><li>Сравнение отчётов</li><li>Риск закрепить дефект</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/test/Main.hs#L16" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Сверяли строки вывода с образцом в Hspec. Отдельных файлов снимков не было.</span></li></ul></div>
 <div id="speech26" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>В Snapshot Testing я сохраняю проверенный результат для фиксированного входа. На следующем запуске сравниваю новый результат с эталоном. Если есть различия, выясняю, какие из них ожидаемы. Только после этого обновляю снимок.</p>
 <p>Это удобно для больших отчётов, интерфейсов и старого кода перед рефакторингом. Ограничение в том, что исходный эталон сам может содержать ошибку.</p></section>
@@ -2007,6 +2356,10 @@ ok
 <h1>Фаззинг и Monkey Testing</h1><div class="prompt">Fuzzy и Monkey Testing. Область применения и механизм работы</div>
 <button class="recall" aria-expanded="true" aria-controls="speech27"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Фаззинг варьирует входные данные, Monkey Testing — действия пользователя. Нужны критерий сбоя и способ воспроизведения.</p>
+<h2>План рассказа</h2><ol><li>Повреждённый файл</li><li>Случайные действия в интерфейсе</li><li>Сохранение и сокращение сбоя</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech27" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>При фаззинге программе дают много сгенерированных или изменённых входов. При Monkey Testing обычно генерируют действия пользователя. В обоих случаях заранее нужно определить, как заметить сбой, и сохранить всё необходимое для повторения.</p>
 <p>Случайные данные помогают находить неожиданные случаи, но сложный формат часто требует генератора, который умеет строить хотя бы частично корректные входы.</p></section>
@@ -2062,6 +2415,10 @@ ok
 <h1>Тесты свойств</h1><div class="prompt">Property-Based Testing. Область применения и механизм работы. Примеры свойств не из лабораторной работы</div>
 <button class="recall" aria-expanded="true" aria-controls="speech28"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Property-Based Testing проверяет общее свойство на сгенерированных входах. Shrinking упрощает контрпример, сохраняя ошибку.</p>
+<h2>План рассказа</h2><ol><li>Генератор и свойство</li><li>Уменьшение примера</li><li>Вне лаб — транспонирование и размеры матрицы</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/test/Main.hs#L46" target="_blank" rel="noopener">ЛР 1 ↗</a><span>В Hedgehog сравнивали решение с перебором путей.</span></li><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/test/Main.hs#L81" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Проверяли свойства AVL и инварианты.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/test/Main.hs#L165" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Генерировали окна и проверяли совпадение интерполяции с узлами.</span></li></ul></div>
 <div id="speech28" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>В Property-Based Testing я задаю свойство, которое должно выполняться для любого допустимого входа. Библиотека генерирует много значений и проверяет свойство на каждом. Если находит нарушение, пытается уменьшить вход так, чтобы ошибка сохранилась. Это называется shrinking.</p>
 <p>Качество проверки зависит и от выбора входов, и от силы свойства. Успех на выборке ещё не доказывает утверждение для всех данных.</p></section>
@@ -2126,6 +2483,10 @@ ok
 <h1>Статическая верификация</h1><div class="prompt">Виды статической верификации: синтаксис и семантика, lint, системы типов, certified programming</div>
 <button class="recall" aria-expanded="true" aria-controls="speech29"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Статическая верификация проверяет код без его запуска. Линтер ищет подозрительные места, типы ограничивают операции, доказательства подтверждают формальные свойства.</p>
+<h2>План рассказа</h2><ol><li>Синтаксис и разрешение имён</li><li>Lint и проверка типов</li><li>Что гарантирует доказательство</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/.github/workflows/ci.yml#L37" target="_blank" rel="noopener">ЛР 2 ↗</a><span>В CI запускали HLint для библиотеки и тестов.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/.github/workflows/ci.yml#L38" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Проверяли HLint модули, приложение и тесты.</span></li></ul></div>
 <div id="speech29" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Статическая верификация проверяет свойства программы без запуска проверяемого кода. Синтаксический анализ проверяет грамматику, семантический — например, определены ли имена. Линтер ищет подозрительные конструкции, система типов проверяет совместимость операций и данных.</p>
 <p>В certified programming я формулирую нужное свойство и предоставляю доказательство, которое проверяет машина. Гарантия распространяется только на то, что удалось формализовать.</p></section>
@@ -2192,6 +2553,10 @@ ok
 <h1>Значения первого класса</h1><div class="prompt">Понятие объекта первого класса в языках программирования. Примеры</div>
 <button class="recall" aria-expanded="true" aria-controls="speech30"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Значение первого класса можно хранить, передавать аргументом и возвращать как результат. Для функций это основа передачи поведения.</p>
+<h2>План рассказа</h2><ol><li>Функция в коллекции</li><li>Функция как аргумент</li><li>Возврат функции из функции</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/src/Euler18.hs#L68" target="_blank" rel="noopener">ЛР 1 ↗</a><span>В solutions хранили имена и сами функции решений.</span></li><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L95" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Передавали функцию преобразования в map.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/src/Interpolation.hs#L22" target="_blank" rel="noopener">ЛР 3 ↗</a><span>newton возвращает функцию вычисления многочлена.</span></li></ul></div>
 <div id="speech30" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Объект первого класса можно использовать как обычное значение — сохранить в переменной или коллекции, передать функции и вернуть из функции. Слово «объект» здесь не требует наличия классов или наследования.</p>
 <p>В функциональных языках так можно обращаться с функциями. Это позволяет передавать алгоритму часть поведения вместо того, чтобы каждый раз переписывать алгоритм.</p></section>
@@ -2278,6 +2643,10 @@ main = print (map ($ 5) ops)</code></pre>
 <h1>Системы типов</h1><div class="prompt">Виды систем типов: сильная/слабая, статическая и динамическая. Примеры</div>
 <button class="recall" aria-expanded="true" aria-controls="speech31"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Статическая и динамическая типизация различаются временем проверки. Сильную и слабую сравнивают по конкретным правилам совместимости и приведений.</p>
+<h2>План рассказа</h2><ol><li>Когда возникает ошибка</li><li>Неявные преобразования</li><li>Python и JavaScript на числе со строкой</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L55" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Для поиска требовали Ord k, результат имеет тип Maybe v.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/src/Stream.hs#L60" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Явно переводили индекс сетки из Integer в Double.</span></li></ul></div>
 <div id="speech31" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Тут две независимые характеристики. Статическая и динамическая типизация различаются тем, когда проверяется допустимость операций. В Haskell многие ошибки типов обнаруживаются до запуска, в Python — при выполнении операции.</p>
 <p>Говоря о сильной и слабой типизации, я бы уточнил критерий. Часто имеют в виду, насколько свободно язык смешивает значения разных типов и выполняет неявные преобразования. Общей для всех языков шкалы нет.</p></section>
@@ -2338,6 +2707,10 @@ main = print (map ($ 5) ops)</code></pre>
 <h1>Типы как множества</h1><div class="prompt">Представление типов через теорию множеств: struct, union, размеченные объединения, рекурсивные типы, обобщённые типы. Примеры из современных языков</div>
 <button class="recall" aria-expanded="true" aria-controls="speech32"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Произведение хранит все поля, размеченная сумма — один вариант с тегом. Рекурсивный тип ссылается на себя, обобщённый принимает параметры типов.</p>
+<h2>План рассказа</h2><ol><li>Мощности пары и суммы</li><li>Общая память union и тег</li><li>Список с параметром a</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L7" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Dict k v — сумма Empty и Node с полями и поддеревьями.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/src/Stream.hs#L14" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Method задаёт варианты, Window объединяет поля.</span></li></ul></div>
 <div id="speech32" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Если считать тип множеством значений, то запись, например <code>struct</code>, соответствует декартову произведению. У обычного объединения общие элементы учитываются один раз. В размеченной сумме тег различает варианты даже при одинаковом содержимом. В C <code>union</code> предоставляет общую память полям, а тег программист хранит отдельно.</p>
 <p>Рекурсивный тип определяется через себя, а обобщённый задаёт семейство типов с параметром.</p></section>
@@ -2417,6 +2790,10 @@ main = print (length pairs, length (Nothing : map Just bits))</code></pre>
 <h1>Виды полиморфизма</h1><div class="prompt">Универсальный и специальный полиморфизм. Понятия и области применения</div>
 <button class="recall" aria-expanded="true" aria-controls="speech33"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Универсальный полиморфизм — общий алгоритм или контракт для разных типов. Специальный — выбор перегрузки или приведение аргумента.</p>
+<h2>План рассказа</h2><ol><li>Параметры и подтипы</li><li>Перегрузка и приведение</li><li>filter и ограничение Ord</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L95" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Параметрический map преобразует значения, а Eq задаёт сравнение для Dict.</span></li></ul></div>
 <div id="speech33" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Полиморфизм позволяет использовать одну операцию для разных типов. В классификации курса универсальный полиморфизм включает параметрический полиморфизм и полиморфизм подтипов. Алгоритм работает с параметром типа или опирается на общий контракт.</p>
 <p>Специальный полиморфизм включает перегрузку и приведение. В одном случае выбирается подходящая реализация, в другом аргумент преобразуется к подходящему типу.</p></section>
@@ -2496,6 +2873,10 @@ main = print (keep (&gt;0) [-1,2], keep (/=&#x27;a&#x27;) &quot;abc&quot;)</code
 <h1>Параметры и подтипы</h1><div class="prompt">Универсальный полиморфизм: параметрический и наследование. Примеры, границы применимости</div>
 <button class="recall" aria-expanded="true" aria-controls="speech34"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Параметрический код работает с неизвестным типом. Полиморфизм подтипов разрешает операции базового контракта при сохранении его гарантий.</p>
+<h2>План рассказа</h2><ol><li>Что можно делать с произвольным a</li><li>Общий интерфейс фигур</li><li>Границы подстановки</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L95" target="_blank" rel="noopener">ЛР 2 ↗</a><span>map меняет тип значений, сохраняя ключи. Это параметрический случай.</span></li></ul></div>
 <div id="speech34" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>При параметрическом полиморфизме алгоритм написан для произвольного типа. Без дополнительных ограничений он не может, например, сравнивать его значения. При полиморфизме подтипов можно использовать операции, обещанные базовым типом.</p>
 <p>Наследование полезно для подстановки только тогда, когда подтип сохраняет контракт. Если он требует от клиента больше, чем базовый тип, существующий клиент может сломаться.</p></section>
@@ -2570,6 +2951,10 @@ filter @String :: (String -&gt; Bool) -&gt; [String] -&gt; [String]
 <h1>Перегрузка и приведение</h1><div class="prompt">Специальный полиморфизм: перегрузка и приведение типов. Примеры, границы применимости</div>
 <button class="recall" aria-expanded="true" aria-controls="speech35"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Перегрузка выбирает реализацию по сигнатуре. Приведение меняет тип аргумента. Возможны неоднозначность выбора и потеря точности.</p>
+<h2>План рассказа</h2><ol><li>Две версии Math.abs</li><li>Целое плюс вещественное</li><li>Неоднозначность и округление</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/src/Stream.hs#L60" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Явно преобразовывали номер шага через fromInteger для расчёта координаты.</span></li></ul></div>
 <div id="speech35" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>При перегрузке у одного имени есть несколько реализаций. По типам и числу аргументов выбирают подходящую. При приведении меняют представление самого аргумента, чтобы применить операцию с нужной сигнатурой.</p>
 <p>Оба механизма могут участвовать в одном вызове. У перегрузки бывает неоднозначность, а при преобразовании можно потерять точность.</p></section>
@@ -2627,6 +3012,10 @@ static double sum(double x, double y) { return x + y; }
 <h1>Управление в Smalltalk</h1><div class="prompt">Реализация базовых управляющих выражений в Smalltalk: условный оператор, оператор цикла</div>
 <button class="recall" aria-expanded="true" aria-controls="speech36"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">В Smalltalk условие — сообщение логическому объекту с двумя блоками. Цикл — сообщение блоку условия, вычисляемому заново.</p>
+<h2>План рассказа</h2><ol><li>Кто получает ifTrue:ifFalse:</li><li>Почему работает только одна ветвь</li><li>Повторная проверка в whileTrue:</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech36" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>В Smalltalk условие возвращает объект true или false. Ему отправляют сообщение <code>ifTrue:ifFalse:</code> и передают два блока. Получатель выбирает, у какого блока вызвать <code>value</code>. Поэтому выполняется только нужная ветвь.</p>
 <p>Для цикла сообщение <code>whileTrue:</code> отправляют самому блоку условия. На каждом шаге его вычисляют заново. Если результат true, выполняют тело и повторяют проверку.</p></section>
@@ -2714,6 +3103,10 @@ n
 <h1>Множественная диспетчеризация</h1><div class="prompt">Множественный полиморфизм. Область и примеры применения</div>
 <button class="recall" aria-expanded="true" aria-controls="speech37"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Множественная диспетчеризация выбирает метод по сочетанию типов аргументов. При одиночной динамической диспетчеризации решает тип получателя.</p>
+<h2>План рассказа</h2><ol><li>Один получатель или несколько типов</li><li>Две сигнатуры Julia</li><li>Когда возникает MethodError</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech37" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>При множественной диспетчеризации метод выбирают по типам нескольких аргументов. При обычной одиночной динамической диспетчеризации решает тип получателя. Разница важна, когда алгоритм зависит от сочетания объектов, например при проверке столкновения двух фигур.</p>
 <p>В Julia подходящий метод ищут по типам аргументов вызова. Если применимого метода нет, возникает ошибка.</p></section>
@@ -2779,6 +3172,10 @@ add(1,   41.0) # =&gt; ?
 <h1>Классы типов</h1><div class="prompt">Классы типов. Примеры определений и использования. Отличие от классов</div>
 <button class="recall" aria-expanded="true" aria-controls="speech38"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Класс типов задаёт доступные операции, экземпляр — реализацию для конкретного типа. Ограничение указывает, что требуется функции.</p>
+<h2>План рассказа</h2><ol><li>Класс и экземпляр</li><li>Сигнатура с Eq a</li><li>Отличие от класса объектов и законы</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L113" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Реализовали Semigroup и Monoid для объединения словарей, Eq — для сравнения.</span></li></ul></div>
 <div id="speech38" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Класс типов в Haskell задаёт операции, которые должны быть определены для типа. Экземпляр класса даёт реализацию этих операций для конкретного типа. Обобщённая функция через ограничение сообщает, какими операциями она собирается пользоваться.</p>
 <p>В ООП класс обычно описывает устройство и поведение объектов. Класс типов сам по себе не задаёт поля значения и не создаёт объекты.</p></section>
@@ -2866,6 +3263,10 @@ class (Eq a) =&gt; Ord a where
 <h1>Скрытый тип и выбор метода</h1><div class="prompt">Статический и динамический полиморфизм. Экзистенциальные типы</div>
 <button class="recall" aria-expanded="true" aria-controls="speech39"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Статический выбор реализации происходит до запуска, динамический — во время работы. Экзистенциальная упаковка скрывает тип и оставляет доступные операции.</p>
+<h2>План рассказа</h2><ol><li>Перегрузка и виртуальный метод</li><li>Кто выбирает скрытый тип</li><li>Почему разные упаковки нельзя свободно смешать</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L124" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Реализовали Eq для Dict. Экзистенциальную упаковку здесь не использовали.</span></li></ul></div>
 <div id="speech39" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Статический и динамический полиморфизм различаются моментом выбора реализации. Например, перегрузку можно разрешить при компиляции, а виртуальный метод выбрать во время выполнения по фактическому типу объекта.</p>
 <p>Экзистенциальный тип решает другую задачу. Создатель упаковки выбирает конкретный тип и скрывает его. Клиенту доступны только операции, которые эта упаковка гарантирует.</p></section>
@@ -2943,6 +3344,10 @@ show xs    -- =&gt; [1,foo&quot;,'c']
 <h1>Модели вычислений</h1><div class="prompt">Влияние машины Тьюринга и машины фон Неймана на низкоуровневое программирование</div>
 <button class="recall" aria-expanded="true" aria-controls="speech40"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Машина Тьюринга описывает вычислимость через ленту и переходы. Модель фон Неймана хранит команды и данные в памяти и задаёт цикл исполнения.</p>
+<h2>План рассказа</h2><ol><li>Головка, символ, состояние</li><li>Адрес, регистр, счётчик команд</li><li>Инкремент в двух моделях</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech40" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Машина Тьюринга задаёт вычисление через состояние, символ под головкой и правило перехода. Правило определяет, что записать, куда сдвинуться и в какое состояние перейти. Эта модель нужна прежде всего для рассуждений о вычислимости.</p>
 <p>В архитектуре фон Неймана команды и данные хранятся в памяти. Процессор выбирает команду по счётчику команд, выполняет её и переходит к следующей. Отсюда в низкоуровневом коде адреса, загрузки, записи и переходы.</p></section>
@@ -3005,6 +3410,10 @@ show xs    -- =&gt; [1,foo&quot;,'c']
 <h1>Лямбда-исчисление</h1><div class="prompt">Лямбда-исчисление. Виды термов. Альфа-, бета- и эта-преобразования. Порядок редукции. Примеры</div>
 <button class="recall" aria-expanded="true" aria-controls="speech41"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Термы — переменная, абстракция и применение. α переименовывает, β подставляет без захвата, η убирает обёртку при отсутствии свободного параметра в функции.</p>
+<h2>План рассказа</h2><ol><li>Три терма</li><li>Подстановка в (λx.λy.x) y</li><li>Внешняя и внутренняя редукция на Ω</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/src/Euler18.hs#L44" target="_blank" rel="noopener">ЛР 1 ↗</a><span>Передавали в map лямбду для выбора лучшего потомка. Редуктор не писали.</span></li></ul></div>
 <div id="speech41" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>В лямбда-исчислении три вида термов — переменная, абстракция и применение. Абстракция <code>λx.M</code> связывает x в теле M, а <code>M N</code> означает применение M к N.</p>
 <p>Альфа-преобразование переименовывает связанную переменную без захвата. Бета-редукция подставляет аргумент вместо свободных вхождений параметра в теле. Эта-сокращение заменяет <code>λx.f x</code> на f, если x не входит свободно в f.</p>
@@ -3070,6 +3479,10 @@ main = print (apply (\x -&gt; x+1))</code></pre>
 <h1>Структурные программы</h1><div class="prompt">Теорема Бёма — Якопини. Структурные элементы алгоритма. Аргументация за и против</div>
 <button class="recall" aria-expanded="true" aria-controls="speech42"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Теорема Бёма — Якопини даёт выразимость через последовательность, ветвление и повтор. Для замены переходов может потребоваться дополнительное состояние.</p>
+<h2>План рассказа</h2><ol><li>Три конструкции</li><li>Переход через переменную шага</li><li>Выразимость и читаемость</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/java/Problem18.java#L20" target="_blank" rel="noopener">ЛР 1 ↗</a><span>Вложенными циклами обходили строки и столбцы треугольника.</span></li></ul></div>
 <div id="speech42" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Теорема Бёма — Якопини говорит, что для выражения алгоритма достаточно последовательности, ветвления и повторения. Произвольные переходы можно исключить, если разрешить дополнительное состояние.</p>
 <p>В пользу структурного подхода говорит то, что у каждого блока понятнее вход, выход и условия выполнения. Но механическая замена переходов иногда добавляет переменные и большой диспетчер, из-за которого программа читается хуже.</p></section>
@@ -3139,6 +3552,10 @@ fac' n acc = undefined</code></p>
 <h1>Переходы и defer</h1><div class="prompt">Go To. Аргументация за и против. Современные сценарии использования: автоматы, вложенные циклы, освобождение ресурсов. Механизм defer языка Go</div>
 <button class="recall" aria-expanded="true" aria-controls="speech43"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">goto передаёт управление метке. defer в Go регистрирует отложенный вызов на выходе из функции. Порядок вызовов обратный.</p>
+<h2>План рассказа</h2><ol><li>Автомат и выход из циклов</li><li>Общая очистка</li><li>Когда вычисляются аргументы defer</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/test/Main.hs#L141" target="_blank" rel="noopener">ЛР 3 ↗</a><span>В тесте управляли временем жизни процесса через withCreateProcess. Это другой механизм очистки.</span></li></ul></div>
 <div id="speech43" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p><code>goto</code> передаёт управление на метку. Произвольные переходы усложняют проверку того, какие действия уже выполнены. Но локальный переход бывает удобен в конечном автомате, для выхода из вложенных циклов или для общей очистки после ошибки.</p>
 <p>В Go очистку можно зарегистрировать через <code>defer</code>. Аргументы вызова вычисляются при регистрации, а сами вызовы выполняются при выходе из функции в обратном порядке.</p></section>
@@ -3192,6 +3609,10 @@ fac' n acc = undefined</code></p>
 <h1>Исключения и замыкания</h1><div class="prompt">Нарушение структурной организации кода. Исключения. Исключения и замыкания</div>
 <button class="recall" aria-expanded="true" aria-controls="speech44"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Исключение передаёт управление активному обработчику. Замыкание сохраняет лексические привязки, но внешний try к моменту вызова может закончиться.</p>
+<h2>План рассказа</h2><ol><li>Путь по стеку</li><li>Где создано замыкание</li><li>Когда реально возникла ошибка</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech44" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Исключение нарушает обычный порядок возврата из функции. Управление может сразу перейти через несколько вызовов к подходящему активному обработчику. При этом выполняются предусмотренные языком действия очистки.</p>
 <p>Замыкание сохраняет доступ к переменным из места определения. Но внешний обработчик исключений действует только пока мы находимся в защищённом участке выполнения.</p></section>
@@ -3269,6 +3690,10 @@ for line in result: print(line)
 <h1>Условия и перезапуски</h1><div class="prompt">Нарушение структурной организации кода. Состояния и перезапуски</div>
 <button class="recall" aria-expanded="true" aria-controls="speech45"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">В Common Lisp condition описывает ситуацию, restart задаёт способ продолжить работу. Обработчик выбирает восстановление, пока доступен контекст.</p>
+<h2>План рассказа</h2><ol><li>Сигнал условия</li><li>Установка перезапусков</li><li>Пропуск строки или подстановка цены</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech45" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>В этом вопросе под состоянием имеется в виду condition в Common Lisp — объект, который описывает возникшую ситуацию. Restart, или перезапуск, задаёт один из способов продолжить работу.</p>
 <p>Код рядом с ошибкой предлагает варианты восстановления. Обработчик выше по цепочке вызовов может выбрать подходящий вариант, пока нужный контекст ещё доступен. Для этого не обязательно заранее разматывать стек до обработчика.</p></section>
@@ -3346,6 +3771,10 @@ for line in result: print(line)
 <h1>Области видимости</h1><div class="prompt">Нарушение структурной организации кода. Лексическая и динамическая область видимости переменных</div>
 <button class="recall" aria-expanded="true" aria-controls="speech46"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Лексическое имя разрешается по месту определения. Динамическая переменная берёт активную привязку из контекста вызова.</p>
+<h2>План рассказа</h2><ol><li>Где искать имя</li><li>let и binding в Clojure</li><li>Восстановление прежней привязки</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/src/Interpolation.hs#L29" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Локальная evaluate видит xs и coefficients из newton. Это лексическая область.</span></li></ul></div>
 <div id="speech46" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>При лексической области видимости значение имени ищут по вложенности определений в тексте программы. При динамической важна ближайшая действующая привязка имени в цепочке вызовов.</p>
 <p>Поэтому при динамической привязке одна функция из разных мест может получить разные значения без изменения аргументов. После выхода из области привязки предыдущее значение восстанавливается.</p></section>
@@ -3443,6 +3872,10 @@ main = let x = 2 in print (x, f ())</code></pre>
 <h1>Монады и bind</h1><div class="prompt">Монады. Область применения, операции <code>bind</code> и <code>return</code></div>
 <button class="recall" aria-expanded="true" aria-controls="speech47"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Монада связывает вычисления в контексте. return помещает значение в контекст, bind передаёт результат продолжению по правилу монады.</p>
+<h2>План рассказа</h2><ol><li>Типы return и bind</li><li>Цепочка поисков с Maybe</li><li>Левая, правая единица и ассоциативность</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/mip3x/sergey-fp-lab1/blob/13e1f7f1fc8fcbc4ef878b2a3041947776dc99a9/test/Main.hs#L46" target="_blank" rel="noopener">ЛР 1 ↗</a><span>В do связывали генерацию треугольника и проверку.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/test/Main.hs#L36" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Через &gt;&gt;= передавали данные файла функции запуска программы.</span></li></ul></div>
 <div id="speech47" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Монада задаёт, как связывать вычисления, у которых кроме обычного результата есть контекст. Например, шаг может завершиться неудачей или передать дальше новое состояние.</p>
 <p><code>return</code> имеет тип <code>a → m a</code> и помещает значение в контекст. <code>bind</code> имеет тип <code>m a → (a → m b) → m b</code>. Он получает первое вычисление и функцию продолжения. Как именно запустить продолжение, определяет конкретная монада.</p>
@@ -3515,6 +3948,10 @@ main = print (pure 8 &gt;&gt;= half &gt;&gt;= half)</code></pre>
 <h1>Связывание вычислений</h1><div class="prompt">Монады. Связывание операций. Монада Identity, Maybe и State</div>
 <button class="recall" aria-expanded="true" aria-controls="speech48"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Identity передаёт значение, Maybe прекращает цепочку на Nothing, State передаёт ещё и обновлённое состояние.</p>
+<h2>План рассказа</h2><ol><li>Общее правило bind</li><li>Когда вызывается продолжение</li><li>Два деления со счётчиком шагов</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/app/Main.hs#L27" target="_blank" rel="noopener">ЛР 3 ↗</a><span>В do связывали проверки через Either. На Left следующие шаги пропускаются, как при Nothing.</span></li></ul></div>
 <div id="speech48" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Общее у Identity, Maybe и State — форма связывания. Первый шаг даёт вычисление, второй принимает значение из него. Отличается правило передачи результата.</p>
 <p>Identity просто вызывает продолжение. Maybe вызывает его для Just и останавливается на Nothing. State запускает первый шаг с начальным состоянием, а второй — с тем состоянием, которое вернул первый.</p></section>
@@ -3614,6 +4051,10 @@ return (a + b + c)
 <h1>Identity</h1><div class="prompt">Монада Identity. Поведение, возможности по расширению функциональности</div>
 <button class="recall" aria-expanded="true" aria-controls="speech49"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Identity — обёртка без дополнительных эффектов. Identity x &gt;&gt;= f даёт f x. Для журнала потребуется другой контекст и объединение записей.</p>
+<h2>План рассказа</h2><ol><li>Упаковка</li><li>Прямой вызов продолжения</li><li>Как расширить до Writer</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech49" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Identity — простейшая монада. Она хранит одно значение и не добавляет эффектов. Операция <code>return</code> заворачивает значение в Identity. Связывание <code>Identity x &gt;&gt;= f</code> просто вызывает <code>f x</code>. Функция f уже возвращает результат в нужной обёртке.</p>
 <p>На Identity удобно показать, какая часть цепочки отвечает за само вычисление, а какая за связывание. Чтобы накапливать журнал, придётся расширить представление результата и правило связывания.</p></section>
@@ -3691,6 +4132,10 @@ a + b + c (* =&gt; - : int = 6 *);;
 <h1>Maybe, Either и Result</h1><div class="prompt">Монада Maybe. Её аналоги: <code>Optional</code>, <code>Either</code>, <code>Result</code>, optional chaining, <code>some-&gt;</code>, <code>some-&gt;&gt;</code></div>
 <button class="recall" aria-expanded="true" aria-controls="speech50"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Maybe — Just x или Nothing. bind пропускает продолжение при отсутствии. Either и Result дополнительно хранят причину ошибки.</p>
+<h2>План рассказа</h2><ol><li>Just 0 и Nothing</li><li>Optional.flatMap и optional chaining</li><li>some-&gt; и some-&gt;&gt; в Clojure</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L55" target="_blank" rel="noopener">ЛР 2 ↗</a><span>lookup возвращал Just при успехе и Nothing при отсутствии ключа.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/app/Main.hs#L65" target="_blank" rel="noopener">ЛР 3 ↗</a><span>В parsePoint обе координаты собирали через Maybe, ошибки аргументов описывали через Either.</span></li></ul></div>
 <div id="speech50" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Maybe описывает два случая — <code>Just x</code>, если значение есть, и <code>Nothing</code>, если его нет. При связывании Just передаёт x дальше, а Nothing останавливает цепочку. В Java у Optional похожую роль играет <code>flatMap</code>.</p>
 <p>Если нужно сохранить причину ошибки, подходят Either или Result. В JavaScript optional chaining прерывает доступ на null или undefined. В Clojure <code>some-&gt;</code> и <code>some-&gt;&gt;</code> останавливаются на nil, но подставляют значение в разные позиции.</p></section>
@@ -3768,6 +4213,10 @@ main = print (map (fmap length . findName) [1,2])</code></pre>
 <h1>Монада State</h1><div class="prompt">Монада State. Внутреннее устройство и принцип работы</div>
 <button class="recall" aria-expanded="true" aria-controls="speech51"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">State — функция s → (a, s). Результат выбирает продолжение, обновлённое состояние становится его входом.</p>
+<h2>План рассказа</h2><ol><li>get, put и return</li><li>Как работает bind</li><li>Два шага счётчика с началом 7</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/src/Stream.hs#L30" target="_blank" rel="noopener">ЛР 3 ↗</a><span>advance возвращал новое окно и точки. Состояние передавали явно, без монады State.</span></li></ul></div>
 <div id="speech51" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Действие State можно представить функцией <code>s → (a, s)</code>. Она получает состояние и возвращает две вещи — результат шага и новое состояние. <code>get</code> читает состояние, <code>put</code> заменяет его, а <code>return x</code> возвращает x и оставляет состояние прежним.</p>
 <p>При связывании результат первого шага определяет продолжение. Новое состояние первого шага становится входным состоянием этого продолжения.</p></section>
@@ -3836,6 +4285,10 @@ main = print (runState (do { a &lt;- tick; b &lt;- tick; pure (a,b) }) (7::Int))
 <h1>Парсер-комбинаторы</h1><div class="prompt">Парсер-комбинаторы. Почему это монада? Устройство и принципы работы</div>
 <button class="recall" aria-expanded="true" aria-controls="speech52"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Парсер возвращает значение и остаток. pure не расходует ввод. bind выбирает следующий парсер по значению и запускает на остатке.</p>
+<h2>План рассказа</h2><ol><li>Успех, ошибка и альтернативы</li><li>Комбинаторы</li><li>Длина определяет разбор 3abc!</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/app/Main.hs#L65" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Разбирали две координаты через Maybe и Applicative. Свой монадный парсер не реализовывали.</span></li></ul></div>
 <div id="speech52" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Парсер получает вход и возвращает разобранное значение и остаток. В модели со слайдов результат — список таких пар. Пустой список означает неудачу, несколько пар — разные варианты разбора. Комбинаторы строят сложный парсер из простых.</p>
 <p>Монадная структура возникает так. <code>return x</code> возвращает x без потребления входа. <code>bind</code> для каждой полученной пары выбирает следующий парсер по значению и запускает его на остатке. Результаты всех ветвей объединяются.</p></section>
@@ -3909,6 +4362,10 @@ main = print (readP_to_S parser &quot;3abc!&quot;)</code></pre>
 <h1>Неявные изменения</h1><div class="prompt">Опасности изменяемого состояния: неявные изменения, проблема эквивалентности, нарушение инвариантов</div>
 <button class="recall" aria-expanded="true" aria-controls="speech53"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Алиасинг — несколько ссылок на один объект. Запись через одну видна через другие. Инвариант — условие, которое операция обязана сохранять.</p>
+<h2>План рассказа</h2><ol><li>Неявное изменение</li><li>Когда подстановка ломается</li><li>Владелец и инвентарь игрока</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L144" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Проверяли порядок ключей, высоты и баланс дерева.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/src/Stream.hs#L33" target="_blank" rel="noopener">ЛР 3 ↗</a><span>До расчёта конечных разностей проверяли равный шаг узлов.</span></li></ul></div>
 <div id="speech53" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Главная проблема изменяемого состояния в том, что через разные ссылки можно обращаться к одному объекту. Тогда изменение в одном месте неожиданно влияет на другое. Чтобы понять, эквивалентны ли две программы, приходится учитывать, какие объекты они разделяют и в каком порядке к ним обращаются.</p>
 <p>Инвариант — это условие, которое должно сохраняться на границах операций. Если обновление состоит из нескольких действий, промежуточный результат может нарушать это условие.</p></section>
@@ -3985,6 +4442,10 @@ dict            # =&gt; {1: 'b'}
 <h1>Кэш и конкуренция</h1><div class="prompt">Опасности изменяемого состояния: кэширование, многопоточность, сложность</div>
 <button class="recall" aria-expanded="true" aria-controls="speech54"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Изменение зависимости делает кэш устаревшим. При конкуренции между чтением и записью возможны потеря обновления и публикация старого результата.</p>
+<h2>План рассказа</h2><ol><li>Что входит в ключ</li><li>Цена меняется во время расчёта</li><li>Версия данных и атомарная проверка</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech54" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Кэш остаётся корректным, пока не изменились данные, от которых зависит результат. Если эти данные меняются через несколько ссылок, легко пропустить одну из причин пересчёта.</p>
 <p>В многопоточной программе к этому добавляется порядок операций. Между чтением и записью другой поток может изменить данные. Сложность растёт из-за числа возможных чередований, которые приходится учитывать при проверке.</p></section>
@@ -4063,6 +4524,10 @@ class Product {
 <h1>Управление изменениями</h1><div class="prompt">Борьба с изменяемым состоянием: инкапсуляция, двухфазный цикл жизни, инициализация вместо настройки</div>
 <button class="recall" aria-expanded="true" aria-controls="speech55"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Инкапсуляция ограничивает места записи. Две фазы разделяют сборку и чтение. Полная инициализация исключает недостроенные объекты.</p>
+<h2>План рассказа</h2><ol><li>Скрыть представление</li><li>Собрать и проверить</li><li>Передать обязательное в конструктор</li></ol>
+<h2>В лабораторных</h2><ul><li><a href="https://github.com/serezk4/fp-2/blob/e7fcced1b1907bf9ac2dbb98adf9630e90317595/src/AvlDict.hs#L1" target="_blank" rel="noopener">ЛР 2 ↗</a><span>Скрыли конструкторы Dict за интерфейсом модуля.</span></li><li><a href="https://github.com/serezk4/fp-3/blob/b9708f0df0928fafd51854fa3572b9f01bda7ec1/src/Stream.hs#L25" target="_blank" rel="noopener">ЛР 3 ↗</a><span>Создавали Window через start с заданными методом, шагом и первой точкой.</span></li></ul></div>
 <div id="speech55" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Я бы ограничил, кто и когда может менять состояние. Инкапсуляция оставляет запись только операциям, которые проверяют инварианты. При двухфазном цикле жизни сначала собирают данные, затем публикуют их для чтения.</p>
 <p>Если обязательные параметры известны заранее, лучше передать их при создании. Тогда клиент не получит объект, который ещё нельзя использовать.</p></section>
@@ -4154,6 +4619,10 @@ class FrozenItem
 <h1>Синхронизация и CAS</h1><div class="prompt">Борьба с изменяемым состоянием в многопоточности: критические секции, compare-and-swap, локализация изменяемого состояния, эквивалентность трасс</div>
 <button class="recall" aria-expanded="true" aria-controls="speech56"><svg><use href="#eye"/></svg><span>Скрыть ответ</span></button>
 </section>
+<div class="brief">
+<p class="essence">Блокировка защищает критическую секцию. CAS записывает при совпадении с ожидаемым. Один владелец локализует изменения. Эквивалентные трассы дают одинаковые наблюдения.</p>
+<h2>План рассказа</h2><ol><li>Билет на последнее место</li><li>Конфликт CAS и актор</li><li>Коммутативность для порядка, идемпотентность для повторов</li></ol>
+<h2>В лабораторных</h2><p class="no-lab">В ЛР 1–3 прямого примера не нашлось.</p></div>
 <div id="speech56" class="speech">
 <section data-title="Ответ на зачёте"><h2>Ответ на зачёте</h2><p>Критическая секция защищает всю операцию над общим состоянием. CAS атомарно сравнивает текущее значение с ожидаемым и при совпадении записывает новое. При конфликте обычно приходится перечитать состояние и повторить расчёт.</p>
 <p>Ещё можно оставить состояние одному владельцу, например актору. Либо сделать разные порядки действий эквивалентными для наблюдателя. Коммутативность допускает перестановку операций, идемпотентность — их повтор.</p></section>
@@ -4272,12 +4741,13 @@ $('.done').onclick=$('.bottom').onclick=()=>{
  stats()
 }
 function placeQuiz(){
+ if(!current)return
  if(narrow.matches)current.el.querySelector('.oral').after(current.quiz)
  else current.el.querySelector('.toc').after(current.quiz)
 }
 narrow.onchange=placeQuiz
 function track(){
- if(narrow.matches)return
+ if(narrow.matches||!current||current.el.hidden)return
  const i=current.sections.reduce((i,section,k)=>section.offsetHeight&&section.getBoundingClientRect().top<=120?k:i,0)
  current.buttons.forEach((b,k)=>b.classList.toggle('active',i===k))
 }
@@ -4290,10 +4760,51 @@ function drawer(open){
  else if(mobile.matches&&menu.contains(document.activeElement))opener.focus()
 }
 function reveal(){
+ if(!current)return
  const box=menu.querySelector('nav'), link=current.link
  const y=link.getBoundingClientRect().top-box.getBoundingClientRect().top
  if(y<0||y+link.offsetHeight>box.clientHeight)box.scrollTop+=y-box.clientHeight/3
 }
+const sheet=$('#sheet'),sheetQuery=$('#sheet-query'),mode=$('.mode'),sheetLink=$('.sheet-link')
+const entries=all('.entry')
+function filterSheet(){
+ const q=norm(sheetQuery.value),terms=q.split(' ')
+ let count=0
+ for(const e of entries){
+  const text=norm(e.textContent+' '+cards[e.dataset.id-1].link.textContent)
+  const match=/^\d+$/.test(q)?Number(e.dataset.id)===Number(q):terms.every(t=>text.includes(t))
+  e.hidden=!match
+  if(match)count++
+ }
+ for(const h of all('.chapter')){
+  let next=h.nextElementSibling
+  while(next?.matches('.entry[hidden]'))next=next.nextElementSibling
+  h.hidden=!next?.matches('.entry')
+ }
+ $('#sheet-count').textContent=count+' из 56'
+ $('#no-results').hidden=!!count
+}
+sheetQuery.oninput=filterSheet
+sheetQuery.onkeydown=e=>{
+ if(e.key==='Enter')$('.entry:not([hidden]) a')?.click()
+ if(e.key==='Escape'){sheetQuery.value='';filterSheet()}
+}
+$('#print-sheet').onclick=()=>window.print()
+function setShort(short){
+ document.body.classList.toggle('short',short)
+ mode.setAttribute('aria-checked',String(short))
+ if(current){
+  current.el.querySelectorAll('audio').forEach(audio=>audio.pause())
+  window.scrollTo(0,0)
+  track()
+ }
+}
+mode.onclick=()=>{
+ const enabled=!document.body.classList.contains('short')
+ setShort(enabled)
+ try{localStorage.setItem('fp-short',enabled?'1':'0')}catch{}
+}
+try{setShort(localStorage.getItem('fp-short')==='1')}catch{}
 function show(){
  const n=Number(location.hash.match(/^#q(\d+)$/)?.[1])
  if(current){
@@ -4301,6 +4812,26 @@ function show(){
   current.link.removeAttribute('aria-current')
   current.el.querySelectorAll('audio').forEach(audio=>audio.pause())
  }
+ const overview=location.hash==='#cheat'
+ sheet.hidden=!overview
+ document.body.classList.toggle('overview',overview)
+ if(overview){
+  sheetLink.querySelector('span').textContent='К билетам'
+  sheetLink.title='К билетам'
+  sheetLink.setAttribute('aria-label','К билетам')
+  const resume=current?.n||1
+  sheetLink.href=$('#resume').href='#q'+resume
+  $('#resume').textContent='К билету '+resume
+  document.title='Шпаргалка · ФП'
+  drawer(false)
+  filterSheet()
+  window.scrollTo(0,0)
+  return
+ }
+ sheetLink.href='#cheat'
+ sheetLink.querySelector('span').textContent='Шпаргалка'
+ sheetLink.title='Шпаргалка'
+ sheetLink.setAttribute('aria-label','Шпаргалка')
  current=cards[n-1]||cards[0]
  if(current.link.parentElement.hidden){input.value="";filter()}
  current.el.hidden=false
@@ -4336,13 +4867,13 @@ input.oninput=filter
 input.onkeydown=e=>{
  if(e.key==='Enter')cards.find(c=>!c.link.parentElement.hidden)?.link.click()
 }
-for(const c of cards)c.link.onclick=()=>{if(current===c)show()}
+for(const c of cards)c.link.onclick=()=>{if(current===c&&sheet.hidden)show()}
 opener.onclick=()=>{drawer(true);reveal()}
 $('#close-side').onclick=$('.shade').onclick=()=>drawer(false)
 mobile.onchange=()=>drawer(false)
 if(!/Mac|iPhone|iPad/.test(navigator.platform))$('kbd').textContent='Ctrl K'
 document.onkeydown=e=>{
- if((e.metaKey||e.ctrlKey)&&e.code==='KeyK'){e.preventDefault();drawer(true);input.select()}
+ if((e.metaKey||e.ctrlKey)&&e.code==='KeyK'){e.preventDefault();if(!sheet.hidden){sheetQuery.focus();sheetQuery.select()}else{drawer(true);input.select()}}
  if(e.key==='Escape'){
   if(document.activeElement===input&&input.value){input.value='';filter()}
   else {drawer(false);input.blur()}
