@@ -5362,13 +5362,13 @@ mode.onclick=()=>{
 }
 try{setShort(localStorage.getItem('fp-short')==='1')}catch{}
 function show(){
- const n=Number(location.hash.match(/^#q(\d+)$/)?.[1])
+ const n=Number(location.hash.match(/^#q(\d+)(?:~(?:brief|sheet|quiz|\d+)\.\d+)?$/)?.[1])
  if(current){
   current.el.hidden=true
   current.link.removeAttribute('aria-current')
   current.el.querySelectorAll('audio').forEach(audio=>audio.pause())
  }
- const overview=location.hash==='#cheat'
+ const overview=location.hash==='#cheat'||/^#q\d+~sheet\.\d+$/.test(location.hash)
  sheet.hidden=!overview
  document.body.classList.toggle('overview',overview)
  if(overview){
@@ -5437,4 +5437,311 @@ document.onkeydown=e=>{
 }
 window.onhashchange=show
 show()
-</script></body></html>
+</script>
+<style>
+::highlight(fp-comments){background:#d4ad422e;text-decoration:underline #ebc66d}
+::highlight(fp-focus){background:#d1a13e66;text-decoration:underline #ffdc80}
+#annotate{position:fixed;z-index:15;border-radius:22px;background:#fafafa;color:#151515;padding:9px 16px;font-weight:600;box-shadow:0 3px 22px #0007;font-size:14px;max-width:95vw}
+.comment-list{display:inline-flex;align-items:center;gap:8px;font-size:13px;border:1px solid #535353;padding:7px 12px;line-height:19px;border-radius:20px;margin:18px 0 0 7px;vertical-align:middle}
+.comment-list:hover,#discussion button:hover{background:#393939}
+.comment-list svg{height:16px;width:16px}
+#sheet .comment-list,.short .comment-list{margin-left:0}
+#discussion{padding:0;width:min(540px,94vw);max-height:88dvh;overflow:auto;overscroll-behavior:contain;color:#ececec;background:#242424;border:1px solid #484848;border-radius:18px;box-shadow:0 15px 64px #0007;font-size:15px;overflow-wrap:anywhere}
+#discussion::backdrop{background:#0009}
+#discussion .bar{position:sticky;top:0;background:#242424;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:13px 15px}
+#discussion h2{flex:1;margin:0;font-size:18px}
+#discussion .inside{padding:18px 20px}
+#discussion button,#discussion .next-comment{font-size:14px;border:1px solid #555;padding:6px 12px;border-radius:20px}
+#discussion .exit{border:0;font-size:24px;padding:0 9px}
+#discussion blockquote{margin:0 0 12px;color:#ddd;border-left-color:#d6b267;white-space:pre-wrap;font-size:14px}
+#discussion textarea{display:block;color:white;background:#181818;border:1px solid #515151;border-radius:12px;width:100%;padding:12px;resize:vertical;font:16px/1.45 system-ui;margin:9px 0}
+#discussion small{display:block;color:#b9b9b9;line-height:1.55;margin-bottom:12px}
+#discussion .next-comment{display:inline-block;text-decoration:none;background:#eee;color:#171717;font-weight:600}
+#discussion .next-comment[aria-disabled=true]{opacity:.45;cursor:default}
+#discussion .thread{border-top:1px solid #444;margin-top:16px;padding-top:16px}
+#discussion .thread p{white-space:pre-wrap;margin:8px 0;max-height:260px;overflow:auto}
+#discussion .thread a{font-size:14px}
+#discussion .thread small{margin-bottom:5px}
+#discussion .replies{margin:10px 0 4px 14px;padding-left:14px;border-left:1px solid #555}
+#discussion .buttons{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#discussion .status{color:#bbb;font-size:14px;margin:12px 0 0}
+body:has(#discussion[open]){overflow:hidden}
+@media(max-width:1120px){.comment-list{margin-left:0;margin-right:6px}}
+@media(max-width:540px){.comment-list{margin-top:12px}.comment-list span{font-size:12px}}
+@media print{#discussion,#annotate,.comment-list{display:none!important}}
+</style>
+<button id="annotate" hidden>Комментировать</button>
+<dialog id="discussion" aria-labelledby="discussion-heading">
+<div class="bar"><h2 id="discussion-heading">Комментарии</h2><button class="refresh">Обновить</button><button class="exit" aria-label="Закрыть">×</button></div>
+<div class="inside">
+<div class="compose" hidden>
+<blockquote></blockquote>
+<label>Комментарий<textarea rows="4" maxlength="700" placeholder="Напиши замечание или задай вопрос"></textarea></label>
+<small>Цитата и комментарий будут публичными. На GitHub войди в аккаунт и нажми Create. Сохрани цитату и ссылку, чтобы обсуждение появилось здесь.</small>
+<div class="buttons"><a class="next-comment" target="_blank" rel="noopener noreferrer">Продолжить на GitHub ↗</a><button class="cancel">Отмена</button></div>
+</div>
+<small class="tip">Выдели фрагмент текста и нажми «Комментировать». Подсвеченные фрагменты можно открыть нажатием. Для публикации нужен аккаунт GitHub.</small>
+<div class="status" role="status"></div><div class="threads"></div>
+</div></dialog>
+<script>
+;(()=>{
+const repo='serezk4/fp-theory-site'
+const site='https://serezk4.github.io/fp-theory-site/'
+const github='https://github.com/'+repo+'/issues/'
+const api='https://api.github.com/repos/'+repo+'/issues'
+const dialog=$('#discussion'), add=$('#annotate'), compose=$('#discussion .compose')
+const draft=compose.querySelector('textarea'), send=compose.querySelector('a')
+const status=$('#discussion .status'), threads=$('#discussion .threads')
+let data=[], ranges=[], selected, editing, target, busy=false, error='', loaded=false, lastFetch=0
+const blocks='.reading [data-title],.brief,.quiz,.entry'
+function locationOf(el){
+ const ticket=el.closest('.ticket')
+ if(!ticket)return {n:Number(el.dataset.id),key:'sheet'}
+ const card=cards[Number(ticket.id.slice(1))-1]
+ const key=el.matches('.brief')?'brief':el.matches('.quiz')?'quiz':String(card.sections.indexOf(el))
+ return {n:card.n,key}
+}
+function block({n,key}){
+ const c=cards[n-1]
+ if(!c)return
+ if(key==='sheet')return entries[n-1]
+ if(key==='brief')return c.el.querySelector('.brief')
+ if(key==='quiz')return c.quiz
+ return c.sections[Number(key)]
+}
+function newButton(container){
+ const b=document.createElement('button')
+ b.className='comment-list'
+ b.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 18a3 3 0 0 1-2-3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-6 4z"/></svg><span>Комментарии</span>'
+ b.onclick=()=>openPanel()
+ container.after(b)
+ return b
+}
+const buttons=cards.map(c=>newButton(c.el.querySelector('.recall')))
+const overviewButton=newButton($('.sheet-head'))
+function quoteRange(item){
+ const root=block(item)
+ if(!root)return
+ const full=root.textContent
+ const text=item.quote
+ let start=full.indexOf(text)
+ if(start<0)return
+ for(let next=full.indexOf(text,start+1);next>=0;next=full.indexOf(text,next+1)){
+  if(Math.abs(next-item.offset)<Math.abs(start-item.offset))start=next
+ }
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
+ const r=new Range()
+ let total=0,started=false
+ while(walker.nextNode()){
+  const node=walker.currentNode, end=total+node.length
+  if(!started&&start<end){r.setStart(node,start-total);started=true}
+  if(started&&start+text.length<=end){r.setEnd(node,start+text.length-total);return r}
+  total=end
+ }
+}
+function highlight(name,rs){
+ if(window.Highlight&&CSS.highlights)CSS.highlights.set(name,new Highlight(...rs))
+}
+function paint(){
+ const visible=data.filter(item=>sheet.hidden?item.n===current?.n&&item.key!=='sheet':item.key==='sheet')
+ ranges=visible.map(item=>({item,r:quoteRange(item)})).filter(x=>x.r)
+ highlight('fp-comments',ranges.map(x=>x.r))
+ for(const [i,b] of buttons.entries()){
+  const count=data.filter(x=>x.n===i+1&&x.key!=='sheet').length
+  b.lastElementChild.textContent='Комментарии'+(count?' · '+count:'')
+ }
+ overviewButton.lastElementChild.textContent='Комментарии'+(!sheet.hidden&&visible.length?' · '+visible.length:'')
+ return visible
+}
+function jumpTo(item){
+ const root=block(item)
+ if(!root)return
+ if(item.key==='sheet'){sheetQuery.value='';filterSheet()}
+ else{
+  if(item.key!=='quiz')setShort(item.key==='brief')
+  const speech=root.closest('.speech')
+  if(speech?.hidden)current.el.querySelector('.recall').click()
+ }
+ const r=quoteRange(item)
+ if(!r)return
+ let node=r.startContainer.parentElement
+ while(node&&node!==root.parentElement){
+  if(node.matches('details'))node.open=true
+  node=node.parentElement
+ }
+ highlight('fp-focus',[r])
+ requestAnimationFrame(()=>{
+  const rect=r.getBoundingClientRect()
+  window.scrollBy(0,rect.top-innerHeight*.35)
+ })
+}
+function parseIssue(issue){
+ if(issue.pull_request||!issue.body||!Number.isSafeInteger(issue.number))return
+ const lines=issue.body.replaceAll('\r','').split('\n')
+ const link=lines.shift()
+ const match=link.match(/^\[Билет №(\d+)\]\(https:\/\/serezk4\.github\.io\/fp-theory-site\/#q(\d+)~(brief|sheet|quiz|\d+)\.(\d+)\)$/)
+ if(!match||match[1]!==match[2]||lines.shift()!=='')return
+ const quoted=[]
+ while(lines[0]?.startsWith('> '))quoted.push(lines.shift().slice(2))
+ const item={n:Number(match[1]),key:match[3],offset:Number(match[4]),quote:quoted.join('\n'),body:lines.join('\n').trim(),id:issue.number,user:issue.user?.login||'GitHub',comments:issue.comments}
+ if(item.quote.trim()&&item.quote.length<=300&&item.body&&block(item))return item
+}
+async function pages(url){
+ const rows=[]
+ for(let page=1;page<=10;page++){
+  const res=await fetch(url+(url.includes('?')?'&':'?')+'per_page=100&page='+page,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(15000)})
+  if(!res.ok)throw Error(String(res.status))
+  const batch=await res.json()
+  rows.push(...batch)
+  if(batch.length<100)break
+ }
+ return rows
+}
+async function load(force=false){
+ if(busy||(!force&&Date.now()-lastFetch<30000))return
+ const firstLoad=!loaded
+ lastFetch=Date.now()
+ busy=true
+ error=''
+ render()
+ try{
+  data=(await pages(api+'?state=open')).map(parseIssue).filter(Boolean)
+  loaded=true
+ }catch(e){error='Не удалось загрузить обсуждения. Проверь подключение или повтори позже.'}
+ finally{busy=false;render();if(firstLoad&&!dialog.open)followLink()}
+}
+function elem(tag,text,container){
+ const el=document.createElement(tag)
+ el.textContent=text
+ container.append(el)
+ return el
+}
+function render(){
+ const visible=paint()
+ if(!dialog.open)return
+ const list=target?visible.filter(t=>t.id===target.id):visible
+ status.textContent=error||(busy?'Загружаем обсуждения…':!loaded?'':list.length?'Обсуждений: '+list.length:editing?'':'Пока нет комментариев.')
+ threads.replaceChildren()
+ for(const item of list){
+  const card=elem('div','',threads)
+  card.className='thread'
+  elem('small','Билет '+item.n+' · @'+item.user,card)
+  elem('blockquote',item.quote,card)
+  elem('p',item.body,card)
+  const actions=elem('div','',card)
+  actions.className='buttons'
+  if(quoteRange(item)){
+   elem('button','К фрагменту',actions).onclick=()=>{dialog.close();jumpTo(item)}
+  }else elem('small','Текст изменился',actions)
+  const reply=elem('a','Ответить на GitHub ↗',actions)
+  reply.href=github+item.id+'#issuecomment-new'
+  reply.target='_blank'
+  reply.rel='noopener noreferrer'
+  if(item.comments){
+   const b=elem('button','Ответы · '+item.comments,actions)
+   b.onclick=async()=>{
+    b.disabled=true
+    const box=elem('div','',card)
+    box.className='replies'
+    try{
+     const rows=await pages(api+'/'+item.id+'/comments')
+     for(const row of rows){
+      elem('small','@'+(row.user?.login||'GitHub'),box)
+      elem('p',row.body,box)
+     }
+     b.hidden=true
+    }catch{box.textContent='Ответы доступны по ссылке на GitHub.';b.disabled=false}
+   }
+  }
+ }
+}
+function prepare(){
+ const body=draft.value.trim()
+ send.setAttribute('aria-disabled',String(!body))
+ send.removeAttribute('href')
+ if(!body||!editing)return
+ const {n,key,offset,quote}=editing
+ const text='[Билет №'+n+']('+site+'#q'+n+'~'+key+'.'+offset+')\n\n> '+quote.replaceAll('\n','\n> ')+'\n\n'+body
+ const url=new URL(github+'new')
+ url.searchParams.set('title','[ФП · '+n+'] '+cards[n-1].el.querySelector('h1').textContent)
+ url.searchParams.set('body',text)
+ send.href=url.href
+}
+draft.oninput=prepare
+function openPanel(anchor,thread){
+ target=thread
+ editing=anchor
+ compose.hidden=!anchor
+ $('#discussion .tip').hidden=!!anchor
+ $('#discussion-heading').textContent=anchor?'Новый комментарий':thread?'Обсуждение':'Комментарии'
+ if(anchor){
+  compose.querySelector('blockquote').textContent=anchor.quote
+  draft.value=''
+  prepare()
+ }
+ dialog.showModal()
+ dialog.scrollTop=0
+ render()
+ load()
+ if(anchor)draft.focus()
+}
+$('#discussion .exit').onclick=$('#discussion .cancel').onclick=()=>dialog.close()
+$('#discussion .refresh').onclick=()=>load(true)
+function hide(){add.hidden=true}
+function selection(){
+ hide()
+ if(dialog.open)return
+ const sel=window.getSelection()
+ if(!sel.rangeCount||sel.isCollapsed)return
+ const r=sel.getRangeAt(0)
+ const root=(r.startContainer.parentElement)?.closest(blocks)
+ if(!root||!root.contains(r.endContainer))return
+ const before=new Range()
+ before.selectNodeContents(root)
+ before.setEnd(r.startContainer,r.startOffset)
+ const raw=r.toString(),quote=raw.trim()
+ if(!quote)return
+ selected={...locationOf(root),offset:before.toString().length+raw.indexOf(quote),quote}
+ add.disabled=quote.length>300
+ add.textContent=add.disabled?'Выдели не больше 300 символов':'Комментировать'
+ const rect=r.getBoundingClientRect()
+ add.hidden=false
+ add.style.left=Math.max(6,Math.min(innerWidth-add.offsetWidth-6,rect.left+(rect.width-add.offsetWidth)/2))+'px'
+ const top=rect.top-add.offsetHeight-9
+ add.style.top=(matchMedia('(pointer:coarse)').matches?innerHeight-add.offsetHeight-24:Math.max(6,Math.min(top>60?top:rect.bottom+8,innerHeight-add.offsetHeight-8)))+'px'
+}
+document.addEventListener('selectionchange',selection)
+window.addEventListener('scroll',hide,{passive:true})
+window.addEventListener('resize',hide)
+add.onpointerdown=e=>e.preventDefault()
+add.onclick=()=>{
+ const anchor=selected
+ hide()
+ getSelection().removeAllRanges()
+ openPanel(anchor)
+}
+document.addEventListener('click',e=>{
+ if(dialog.open||!getSelection().isCollapsed||e.target.closest('button,a,input,select,summary'))return
+ highlight('fp-focus',[])
+ const hit=ranges.find(({r})=>Array.from(r.getClientRects()).some(b=>e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom))
+ if(hit)openPanel(null,hit.item)
+})
+function followLink(){
+ const m=location.hash.match(/^#q(\d+)~(brief|sheet|quiz|\d+)\.(\d+)$/)
+ if(!m)return
+ const found=data.find(x=>x.n===+m[1]&&x.key===m[2]&&x.offset===+m[3])
+ if(found)jumpTo(found)
+}
+window.addEventListener('hashchange',()=>{
+ dialog.close()
+ hide()
+ highlight('fp-focus',[])
+ paint()
+ followLink()
+})
+window.addEventListener('focus',()=>{if(dialog.open)load(true)})
+if(location.protocol!=='file:'||location.hash.includes('~'))load()
+})()
+</script>
+
+</body></html>
